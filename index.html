@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nirixa Sathavara — Digital Studio & App Vault</title>
+    <title>Nirixa Sathavara — Digital Studio &amp; App Vault</title>
     <meta
       name="description"
-      content="Interactive 8D digital studio and app showcase for Nirixa Sathavara, Android & AI app creator and indie game developer."
+      content="Interactive 8D digital studio and app showcase for Nirixa Sathavara, Android &amp; AI app creator and indie game developer."
     />
-    <meta property="og:title" content="Nirixa Sathavara — Digital Studio & App Vault" />
+    <meta property="og:title" content="Nirixa Sathavara — Digital Studio &amp; App Vault" />
     <meta
       property="og:description"
-      content="Interactive 8D digital studio and app showcase for Nirixa Sathavara, Android & AI app creator and indie game developer."
+      content="Interactive 8D digital studio and app showcase for Nirixa Sathavara, Android &amp; AI app creator and indie game developer."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -21,9 +21,1653 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['Outfit', 'system-ui', 'sans-serif'],
+              sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --font-display: 'Outfit', system-ui, sans-serif;
+        --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      }
+
+      html {
+        font-family: var(--font-body);
+        scroll-behavior: smooth;
+      }
+
+      h1, h2, h3, h4, .font-display {
+        font-family: var(--font-display);
+      }
+
+      .font-mono-tabular {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .text-balance {
+        text-wrap: balance;
+      }
+
+      .fade-in-up {
+        opacity: 0;
+        transform: translate3d(0, 24px, 0);
+        transition:
+          opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 540ms cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: opacity, transform;
+      }
+
+      .fade-in-up-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+
+      @keyframes divider-sweep {
+        0% {
+          transform: translateX(-120%);
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.9;
+        }
+        80% {
+          opacity: 0.9;
+        }
+        100% {
+          transform: translateX(420%);
+          opacity: 0;
+        }
+      }
+
+      @keyframes float-8d {
+        0%, 100% {
+          transform: translate3d(0, 0px, 0);
+        }
+        50% {
+          transform: translate3d(0, -6px, 0);
+        }
+      }
+
+      .animate-divider-sweep {
+        animation: divider-sweep 5.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      }
+
+      .animate-float-8d {
+        animation: float-8d 5.5s ease-in-out infinite;
+      }
+
+      .tilt-card {
+        position: relative;
+        overflow: hidden;
+        transform: perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1);
+        transform-style: preserve-3d;
+        transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease;
+        will-change: transform;
+      }
+
+      .tilt-sheen {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        opacity: 0;
+        transition: opacity 200ms ease;
+      }
+
+      .tilt-rim {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        border-radius: inherit;
+        opacity: 0;
+        padding: 1px;
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        transition: opacity 200ms ease;
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: rgba(164, 129, 17, 0.35);
+        border-radius: 9999px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(164, 129, 17, 0.65);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .fade-in-up {
+          opacity: 1;
+          transform: none;
+        }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
   </head>
-  <body class="bg-slate-50 text-slate-900 dark:bg-[#06070B] dark:text-slate-100 antialiased selection:bg-[#A48111]/30 selection:text-[#FACC15]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body class="min-h-screen bg-[#06070B] text-slate-100 antialiased selection:bg-[#A48111]/30 selection:text-[#FACC15]">
+    <!-- Top Glowing Gold Scroll Progress Indicator -->
+    <div aria-hidden="true" class="pointer-events-none fixed left-0 right-0 top-0 z-50 h-[3px] bg-transparent">
+      <div
+        id="scroll-progress"
+        style="transform: scaleX(0); transform-origin: left center;"
+        class="h-full w-full bg-gradient-to-r from-[#A48111] via-[#D4AF37] to-[#FACC15] shadow-[0_0_12px_rgba(212,175,55,0.85)] transition-transform duration-75"
+      ></div>
+    </div>
+
+    <!-- 8D Interactive Starfield & Aurora Background Canvas -->
+    <canvas id="starfield-canvas" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 h-full w-full"></canvas>
+
+    <!-- Custom 8D Reticle Cursor -->
+    <div
+      id="cursor-ring"
+      aria-hidden="true"
+      class="pointer-events-none fixed left-0 top-0 z-50 hidden h-8 w-8 rounded-full border border-[#A48111]/65 opacity-0 transition-[border-color] duration-150"
+    ></div>
+    <div
+      id="cursor-dot"
+      aria-hidden="true"
+      class="pointer-events-none fixed left-0 top-0 z-50 hidden h-1.5 w-1.5 rounded-full bg-cyan-400 opacity-0"
+    ></div>
+
+    <!-- 3-Zone Top Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#06070B]/80 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-3.5 sm:px-10">
+        <a href="#hero" class="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0">
+          Nirixa Studio
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
+          <a href="#vault" title="Shortcut: V" class="transition-colors hover:text-white whitespace-nowrap shrink-0">Vault</a>
+          <a href="#mini-game" title="Shortcut: G" class="transition-colors hover:text-white whitespace-nowrap shrink-0">Mini-Game</a>
+          <a href="#arsenal" class="transition-colors hover:text-white whitespace-nowrap shrink-0">Arsenal</a>
+          <a href="#connect" title="Shortcut: C" class="transition-colors hover:text-white whitespace-nowrap shrink-0">Connect</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            data-scroll-target="vault"
+            class="hidden rounded-xl bg-[#D4AF37] px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-[#E7C65B] whitespace-nowrap shrink-0 sm:inline-flex"
+          >
+            Launch App Vault
+          </button>
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-slate-200 md:hidden"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden border-t border-white/10 bg-[#090B12] px-6 py-4 md:hidden">
+        <div class="flex flex-col gap-3 text-sm font-medium">
+          <a href="#vault" class="mobile-nav-link py-1.5 text-slate-200">Vault</a>
+          <a href="#mini-game" class="mobile-nav-link py-1.5 text-slate-200">Mini-Game</a>
+          <a href="#arsenal" class="mobile-nav-link py-1.5 text-slate-200">Arsenal</a>
+          <a href="#connect" class="mobile-nav-link py-1.5 text-slate-200">Connect</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Section 1: Futuristic 8D Hero Stage -->
+      <section id="hero" class="relative z-10 mx-auto max-w-7xl px-6 pb-16 pt-14 sm:px-10 lg:pt-20">
+        <div class="grid items-stretch gap-10 lg:grid-cols-12">
+          <div class="flex flex-col justify-center space-y-7 lg:col-span-7">
+            <p class="text-sm font-medium text-[#EAB308]">
+              Digital Craft &amp; Innovation · Android, AI &amp; Interactive Worlds
+            </p>
+
+            <h1 class="font-display text-4xl font-bold tracking-tight text-white text-balance sm:text-5xl lg:text-6xl">
+              Nirixa Sathavara
+            </h1>
+
+            <p class="max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">
+              Android &amp; AI app creator and game developer engineering native mobile products,
+              autonomous developer workflows, and responsive 60fps arcade experiences.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <button
+                type="button"
+                data-scroll-target="vault"
+                class="inline-flex items-center gap-2 rounded-xl bg-[#D4AF37] px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-[#D4AF37]/20 transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#E7C65B] whitespace-nowrap shrink-0"
+              >
+                <span>Launch App Vault</span>
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 7l10 10M17 7v10H7" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                data-scroll-target="mini-game"
+                class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-150 hover:-translate-y-0.5 hover:border-cyan-400/60 hover:text-cyan-300 whitespace-nowrap shrink-0"
+              >
+                <svg class="h-4 w-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 12h4m-2-2v4m7-3h.01M17 13h.01M4 8a4 4 0 014-4h8a4 4 0 014 4v6a4 4 0 01-4 4h-1.5l-2.5-2h-2l-2.5 2H8a4 4 0 01-4-4V8z" />
+                </svg>
+                <span>Play Mini-Game</span>
+              </button>
+
+              <a
+                href="https://play.google.com/store/apps/developer?id=Nirixa+Sathavara"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-150 hover:-translate-y-0.5 hover:border-[#D4AF37]/60 hover:text-[#D4AF37] whitespace-nowrap shrink-0"
+              >
+                <span>Google Play Store</span>
+                <svg class="h-4 w-4 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+                </svg>
+              </a>
+            </div>
+
+            <p class="text-xs font-medium text-slate-400">
+              Quick keys · Press <span class="font-mono-tabular">V</span> for Vault ·
+              <span class="font-mono-tabular">G</span> for Game ·
+              <span class="font-mono-tabular">C</span> for Connect
+            </p>
+          </div>
+
+          <!-- Hero Right 8D Interactive Focal Sculpture (Self-contained SVG Art) -->
+          <div class="relative lg:col-span-5">
+            <div aria-hidden="true" class="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#A48111]/20 via-transparent to-cyan-500/20 blur-2xl"></div>
+            <div class="animate-float-8d relative h-full">
+              <div
+                data-tilt-max="9"
+                data-tilt-glow="rgba(34, 211, 238, 0.24)"
+                class="tilt-card flex h-full min-h-[300px] items-center justify-center rounded-2xl border border-white/15 bg-gradient-to-br from-[#070910] via-[#0D1324] to-[#1D1508] p-6 shadow-2xl"
+              >
+                <div class="tilt-sheen"></div>
+                <div class="tilt-rim"></div>
+                <svg viewBox="0 0 420 320" class="h-full w-full max-h-[310px]" aria-label="3D obsidian and brushed gold geometric studio sculpture">
+                  <defs>
+                    <linearGradient id="goldPlate" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FACC15" />
+                      <stop offset="50%" stop-color="#D4AF37" />
+                      <stop offset="100%" stop-color="#785B0A" />
+                    </linearGradient>
+                    <linearGradient id="obsidianPlate" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#1E293B" />
+                      <stop offset="100%" stop-color="#05070D" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="210" cy="160" r="122" fill="none" stroke="rgba(34,211,238,0.18)" stroke-width="1" stroke-dasharray="6 6" />
+                  <circle cx="210" cy="160" r="92" fill="none" stroke="rgba(212,175,55,0.28)" stroke-width="1.2" />
+                  <polygon points="210,42 308,112 272,226 148,226 112,112" fill="url(#obsidianPlate)" stroke="url(#goldPlate)" stroke-width="2" />
+                  <polygon points="210,74 280,126 254,206 166,206 140,126" fill="rgba(15,23,42,0.85)" stroke="#22D3EE" stroke-width="1.4" />
+                  <polygon points="210,96 252,160 210,224 168,160" fill="url(#goldPlate)" opacity="0.9" />
+                  <line x1="80" y1="265" x2="340" y2="265" stroke="rgba(212,175,55,0.4)" stroke-width="1" />
+                  <circle cx="210" cy="160" r="8" fill="#22D3EE" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Hero Pillars -->
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-tilt-max="7" data-tilt-glow="rgba(164, 129, 17, 0.20)" class="tilt-card rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-xl">
+            <div class="tilt-sheen"></div>
+            <div class="tilt-rim"></div>
+            <div style="transform: translateZ(12px)">
+              <p class="font-display text-lg font-bold tracking-tight text-[#D4AF37]">100% Native Architecture</p>
+              <p class="mt-1 text-xs font-medium text-slate-300">Kotlin &amp; Android SDK Craft</p>
+            </div>
+          </div>
+          <div data-tilt-max="7" data-tilt-glow="rgba(34, 211, 238, 0.18)" class="tilt-card rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-xl">
+            <div class="tilt-sheen"></div>
+            <div class="tilt-rim"></div>
+            <div style="transform: translateZ(12px)">
+              <p class="font-display text-lg font-bold tracking-tight text-cyan-400">Global User Reach</p>
+              <p class="mt-1 text-xs font-medium text-slate-300">Google Play Production Releases</p>
+            </div>
+          </div>
+          <div data-tilt-max="7" data-tilt-glow="rgba(139, 92, 246, 0.18)" class="tilt-card rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-xl">
+            <div class="tilt-sheen"></div>
+            <div class="tilt-rim"></div>
+            <div style="transform: translateZ(12px)">
+              <p class="font-display text-lg font-bold tracking-tight text-violet-400">AI-Driven Innovation</p>
+              <p class="mt-1 text-xs font-medium text-slate-300">Autonomous &amp; Generative Workflows</p>
+            </div>
+          </div>
+          <div data-tilt-max="7" data-tilt-glow="rgba(164, 129, 17, 0.20)" class="tilt-card rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-xl">
+            <div class="tilt-sheen"></div>
+            <div class="tilt-rim"></div>
+            <div style="transform: translateZ(12px)">
+              <p class="font-display text-lg font-bold tracking-tight text-[#D4AF37]">Optimized Performance</p>
+              <p class="mt-1 text-xs font-medium text-slate-300">Smooth 60fps &amp; Low-Latency Games</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Glassmorphic Divider -->
+      <div aria-hidden="true" class="relative z-10 mx-auto max-w-7xl px-6 py-2 sm:px-10">
+        <div class="relative h-3 overflow-hidden rounded-full border border-white/[0.08] bg-white/[0.02] backdrop-blur-md">
+          <div class="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[#D4AF37]/45 to-transparent"></div>
+          <div class="animate-divider-sweep absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-cyan-400/35 to-[#D4AF37]/45 blur-[2px]"></div>
+        </div>
+      </div>
+
+      <!-- Section 2: The App & Game Vault -->
+      <section id="vault" class="relative z-10 mx-auto max-w-7xl px-6 py-24 sm:px-10">
+        <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <div class="fade-in-up max-w-2xl space-y-3" data-reveal>
+            <p class="text-sm font-medium text-[#EAB308]">01. Shipped Creations &amp; Interactive Worlds</p>
+            <h2 class="font-display text-3xl font-bold tracking-tight text-white text-balance sm:text-4xl">
+              The App &amp; Game Vault
+            </h2>
+            <p class="text-base leading-relaxed text-slate-300">
+              Explore flagship Android utilities, autonomous AI tools, and fast-paced arcade games
+              live on Google Play and GitHub.
+            </p>
+          </div>
+
+          <div
+            id="vault-tabs"
+            role="tablist"
+            aria-label="Filter creations by category"
+            class="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] p-1.5 backdrop-blur-md"
+          ></div>
+        </div>
+
+        <div id="vault-grid" class="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-3"></div>
+        <div id="vault-collection" class="mt-8"></div>
+      </section>
+
+      <!-- Glassmorphic Divider -->
+      <div aria-hidden="true" class="relative z-10 mx-auto max-w-7xl px-6 py-2 sm:px-10">
+        <div class="relative h-3 overflow-hidden rounded-full border border-white/[0.08] bg-white/[0.02] backdrop-blur-md">
+          <div class="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[#D4AF37]/45 to-transparent"></div>
+          <div class="animate-divider-sweep absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-cyan-400/35 to-[#D4AF37]/45 blur-[2px]"></div>
+        </div>
+      </div>
+
+      <!-- Section 3: Interactive Playable Mini-Game Arena -->
+      <section id="mini-game" class="relative z-10 mx-auto max-w-7xl px-6 py-24 sm:px-10">
+        <div class="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="fade-in-up max-w-2xl space-y-3" data-reveal>
+            <p class="text-sm font-medium text-cyan-400">02. Playable Browser Arcade</p>
+            <h2 class="font-display text-3xl font-bold tracking-tight text-white text-balance sm:text-4xl">
+              Space Meteor Dodge Arena
+            </h2>
+            <p class="text-base leading-relaxed text-slate-300">
+              Test the studio&apos;s arcade responsiveness right here. Steer with Arrow keys, WASD, or
+              drag directly on the canvas to collect gold energy cores and dodge incoming meteors.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              id="game-mute-btn"
+              type="button"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-4 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/10 whitespace-nowrap shrink-0"
+            >
+              <span>Audio On</span>
+            </button>
+            <button
+              id="game-pause-btn"
+              type="button"
+              class="hidden items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/20 whitespace-nowrap shrink-0"
+            >
+              <span>Pause</span>
+            </button>
+            <button
+              id="game-start-btn"
+              type="button"
+              class="inline-flex items-center gap-2 rounded-xl bg-[#D4AF37] px-5 py-2.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-[#E7C65B] whitespace-nowrap shrink-0"
+            >
+              <span>Start Game</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl border border-white/12 bg-slate-950 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-[#0A0D18] px-5 py-3.5 text-xs text-slate-200">
+            <div class="flex flex-wrap items-center gap-6">
+              <div><span class="text-slate-400">Score </span><span id="hud-score" class="font-mono-tabular text-base font-bold text-[#FACC15]">0</span></div>
+              <div><span class="text-slate-400">Best </span><span id="hud-best" class="font-mono-tabular text-base font-bold text-cyan-400">0</span></div>
+              <div><span class="text-slate-400">Wave </span><span id="hud-wave" class="font-mono-tabular text-base font-bold text-white">1</span></div>
+            </div>
+            <div>
+              <span id="hud-shields" class="font-mono-tabular font-semibold text-slate-200">Shields: 3/3 · STABLE</span>
+            </div>
+          </div>
+
+          <div id="game-container" class="relative aspect-[16/9] max-h-[500px] w-full select-none bg-[#05070D]">
+            <canvas id="game-canvas" width="840" height="440" class="block h-full w-full cursor-crosshair touch-none"></canvas>
+
+            <div id="overlay-title" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/70 p-6 text-center backdrop-blur-sm">
+              <p class="text-xs font-semibold text-[#D4AF37]">Arcade Mini-Game</p>
+              <h3 class="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">Space Meteor Dodge</h3>
+              <p class="mt-2 max-w-md text-sm text-slate-300">
+                Steer with Arrow keys, WASD, or touch/mouse drag. Gather gold cores (+25) and cyan shield cells while dodging meteors.
+              </p>
+              <button
+                id="overlay-start-btn"
+                type="button"
+                class="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#D4AF37] px-6 py-3 text-sm font-bold text-slate-950 transition-transform duration-150 hover:scale-[1.02] hover:bg-[#E7C65B]"
+              >
+                Start Game
+              </button>
+            </div>
+
+            <div id="overlay-paused" class="hidden absolute inset-0 flex-col items-center justify-center bg-slate-950/75 p-6 text-center backdrop-blur-sm">
+              <h3 class="font-display text-2xl font-bold text-white">Game Paused</h3>
+              <p class="mt-2 text-sm text-slate-300">Press Space or click Resume to continue your run.</p>
+              <button
+                id="overlay-resume-btn"
+                type="button"
+                class="mt-5 inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-6 py-2.5 text-sm font-bold text-slate-950 transition-colors hover:bg-cyan-300"
+              >
+                Resume
+              </button>
+            </div>
+
+            <div id="overlay-gameover" class="hidden absolute inset-0 flex-col items-center justify-center bg-slate-950/80 p-6 text-center backdrop-blur-sm">
+              <p class="text-xs font-semibold text-red-400">Hull Breached</p>
+              <h3 class="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
+                Final Score: <span id="gameover-score" class="font-mono-tabular text-[#FACC15]">0</span>
+              </h3>
+              <p class="mt-2 text-sm text-slate-300">
+                Reached Wave <span id="gameover-wave" class="font-mono-tabular font-semibold">1</span> · Best Record
+                <span id="gameover-best" class="font-mono-tabular font-semibold text-cyan-400">0</span>
+              </p>
+              <button
+                id="overlay-restart-btn"
+                type="button"
+                class="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#D4AF37] px-6 py-3 text-sm font-bold text-slate-950 transition-transform duration-150 hover:scale-[1.02] hover:bg-[#E7C65B]"
+              >
+                Play Again
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Glassmorphic Divider -->
+      <div aria-hidden="true" class="relative z-10 mx-auto max-w-7xl px-6 py-2 sm:px-10">
+        <div class="relative h-3 overflow-hidden rounded-full border border-white/[0.08] bg-white/[0.02] backdrop-blur-md">
+          <div class="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[#D4AF37]/45 to-transparent"></div>
+          <div class="animate-divider-sweep absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-cyan-400/35 to-[#D4AF37]/45 blur-[2px]"></div>
+        </div>
+      </div>
+
+      <!-- Section 4: Bento Grid Tech Arsenal -->
+      <section id="arsenal" class="relative z-10 mx-auto max-w-7xl px-6 py-24 sm:px-10">
+        <div class="fade-in-up max-w-2xl space-y-3" data-reveal>
+          <p class="text-sm font-medium text-[#EAB308]">03. Creator Philosophy &amp; Tech Arsenal</p>
+          <h2 class="font-display text-3xl font-bold tracking-tight text-white text-balance sm:text-4xl">
+            What Powers Every Release
+          </h2>
+          <p class="text-base leading-relaxed text-slate-300">
+            Every app and arcade game starts with tactile responsiveness, offline reliability, and
+            purposeful visual craft.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 lg:grid-cols-3">
+          <div class="fade-in-up lg:col-span-2" data-reveal style="transition-delay: 60ms;">
+            <div data-tilt-max="5" data-tilt-glow="rgba(164, 129, 17, 0.20)" class="tilt-card flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#0C0F1A]/85 p-8 backdrop-blur-xl">
+              <div class="tilt-sheen"></div>
+              <div class="tilt-rim"></div>
+              <div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="text-xs font-semibold text-[#EAB308]">01. Native Mobile Craft</span>
+                </div>
+                <h3 class="mt-4 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                  Precision Android Architecture &amp; Smooth 60fps Rendering
+                </h3>
+                <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                  Built from the ground up for handheld speed, zero-jank frame pacing, and clean
+                  offline-first persistence so apps feel instantaneous on every device tier.
+                </p>
+              </div>
+              <div class="mt-8 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-3">
+                <div>
+                  <p class="text-xs text-slate-400">Core Languages</p>
+                  <p class="mt-1 font-display text-base font-semibold text-white">Kotlin &amp; Java</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-400">Interface System</p>
+                  <p class="mt-1 font-display text-base font-semibold text-white">Android SDK &amp; Material UI</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-400">Performance Standard</p>
+                  <p class="mt-1 font-display text-base font-semibold text-white">Smooth 60fps Rendering</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fade-in-up" data-reveal style="transition-delay: 140ms;">
+            <div data-tilt-max="6" data-tilt-glow="rgba(34, 211, 238, 0.18)" class="tilt-card flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#0C0F1A]/85 p-8 backdrop-blur-xl">
+              <div class="tilt-sheen"></div>
+              <div class="tilt-rim"></div>
+              <div>
+                <span class="text-xs font-semibold text-cyan-400">02. Generative AI Engine</span>
+                <h3 class="mt-4 font-display text-2xl font-bold tracking-tight text-white">
+                  Intelligent Workflows &amp; Vision Pipelines
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                  Turning complex document parsing, image background removal, and developer
+                  productivity into one-tap mobile experiences.
+                </p>
+              </div>
+              <div class="mt-8 space-y-2.5 border-t border-white/10 pt-5 text-sm font-medium text-slate-200">
+                <p>Vertex AI · Gemini · Imagen</p>
+                <p class="text-xs text-slate-400">Smart Automation · On-Device Vision · Context Synthesis</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="fade-in-up lg:col-span-3" data-reveal style="transition-delay: 210ms;">
+            <div data-tilt-max="4" data-tilt-glow="rgba(139, 92, 246, 0.18)" class="tilt-card flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-[#0C0F1A]/85 p-8 backdrop-blur-xl lg:flex-row lg:items-center">
+              <div class="tilt-sheen"></div>
+              <div class="tilt-rim"></div>
+              <div class="max-w-2xl">
+                <span class="text-xs font-semibold text-violet-400">03. Game Mechanics &amp; Polish</span>
+                <h3 class="mt-3 font-display text-2xl font-bold tracking-tight text-white">
+                  Low-Latency Controls, Custom Animations, Audio &amp; Physics
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-300">
+                  Arcade hits live or die by game feel. Every touch gesture, collision hitbox, screen
+                  shake, and synthesized sound cue is tuned for immediate player satisfaction.
+                </p>
+              </div>
+              <div class="grid shrink-0 grid-cols-2 gap-6 border-t border-white/10 pt-5 sm:grid-cols-3 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+                <div>
+                  <p class="font-display text-lg font-bold text-white">Low-Latency</p>
+                  <p class="text-xs text-slate-400">Touch &amp; Drag Input</p>
+                </div>
+                <div>
+                  <p class="font-display text-lg font-bold text-white">Custom FX</p>
+                  <p class="text-xs text-slate-400">Particles &amp; Shaders</p>
+                </div>
+                <div>
+                  <p class="font-display text-lg font-bold text-white">Audio &amp; Physics</p>
+                  <p class="text-xs text-slate-400">2D Collision Loops</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Glassmorphic Divider -->
+    <div aria-hidden="true" class="relative z-10 mx-auto max-w-7xl px-6 py-2 sm:px-10">
+      <div class="relative h-3 overflow-hidden rounded-full border border-white/[0.08] bg-white/[0.02] backdrop-blur-md">
+        <div class="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[#D4AF37]/45 to-transparent"></div>
+        <div class="animate-divider-sweep absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-cyan-400/35 to-[#D4AF37]/45 blur-[2px]"></div>
+      </div>
+    </div>
+
+    <!-- Section 5: Collaborate & Connect Footer -->
+    <footer id="connect" class="relative z-10 border-t border-white/10 bg-[#05060A]/90 backdrop-blur-xl">
+      <div class="mx-auto max-w-7xl px-6 py-24 sm:px-10">
+        <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
+          <div class="space-y-8 lg:col-span-5">
+            <div class="fade-in-up space-y-4" data-reveal>
+              <p class="text-sm font-medium text-[#EAB308]">04. Collaborate &amp; Connect</p>
+              <h2 class="font-display text-3xl font-bold tracking-tight text-white text-balance sm:text-4xl">
+                Got an App Idea or Collaboration in Mind? Let&apos;s Build Something Extraordinary.
+              </h2>
+              <p class="text-base leading-relaxed text-slate-300">
+                Open for Android product launches, AI-powered mobile tools, and indie arcade game
+                collaborations.
+              </p>
+            </div>
+
+            <div class="space-y-4 border-t border-white/10 pt-6">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <a href="mailto:nirixasathavara2498@gmail.com" class="inline-flex items-center gap-3 text-sm font-medium text-slate-200 transition-colors hover:text-[#D4AF37]">
+                  <span>nirixasathavara2498@gmail.com</span>
+                </a>
+                <button
+                  id="copy-email-btn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1 text-xs font-medium text-slate-300 transition-colors hover:bg-white/10"
+                >
+                  Copy
+                </button>
+              </div>
+              <a
+                href="https://wa.me/917572918939"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block text-sm font-medium text-slate-200 transition-colors hover:text-cyan-400"
+              >
+                +91 7572918939 (WhatsApp)
+              </a>
+              <p class="text-sm font-medium text-slate-400">Ahmedabad, India</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="https://github.com/nirixa2498" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:-translate-y-0.5 hover:border-cyan-400/60">GitHub</a>
+              <a href="https://play.google.com/store/apps/developer?id=Nirixa+Sathavara" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:-translate-y-0.5 hover:border-[#D4AF37]/60">Google Play Store</a>
+              <a href="https://devpost.com/software/devpulse-ai-hxtz78" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:-translate-y-0.5 hover:border-violet-400/60">Devpost</a>
+              <a href="https://wa.me/917572918939" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:-translate-y-0.5 hover:border-emerald-400/60">WhatsApp</a>
+              <a href="mailto:nirixasathavara2498@gmail.com" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:-translate-y-0.5 hover:border-[#D4AF37]/60">Email</a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div data-tilt-max="3" data-tilt-glow="rgba(34, 211, 238, 0.14)" class="tilt-card rounded-2xl border border-white/10 bg-[#0B0E18]/90 p-6 shadow-sm sm:p-8">
+              <div class="tilt-sheen"></div>
+              <div class="tilt-rim"></div>
+              <form id="contact-form" novalidate class="space-y-5">
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="contact-name" class="mb-2 block text-xs font-semibold text-slate-300">Your Name</label>
+                    <input id="contact-name" type="text" placeholder="Alex Mercer" class="w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-[#D4AF37]" />
+                  </div>
+                  <div>
+                    <label for="contact-email" class="mb-2 block text-xs font-semibold text-slate-300">Email Address</label>
+                    <input id="contact-email" type="email" placeholder="alex@studio.dev" class="w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-[#D4AF37]" />
+                  </div>
+                </div>
+                <div>
+                  <label for="contact-idea" class="mb-2 block text-xs font-semibold text-slate-300">Project Idea or Collaboration Brief</label>
+                  <textarea id="contact-idea" rows="4" placeholder="Tell me about the Android app, AI feature, or game concept you want to build..." class="w-full resize-y rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-[#D4AF37]"></textarea>
+                </div>
+                <p id="contact-error" role="alert" class="hidden text-xs font-medium text-red-400"></p>
+                <div class="flex items-center justify-between gap-4 pt-1">
+                  <p class="text-xs text-slate-400">Direct dispatch to Ahmedabad Studio</p>
+                  <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#D4AF37] px-6 py-3 text-sm font-semibold text-slate-950 transition-all hover:bg-[#E7C65B]">
+                    Send Message
+                  </button>
+                </div>
+              </form>
+
+              <div id="contact-success" class="hidden flex-col items-center justify-center py-12 text-center">
+                <h3 class="font-display text-2xl font-bold text-white">Transmission Received</h3>
+                <p id="contact-success-text" class="mt-2 max-w-md text-sm leading-relaxed text-slate-300"></p>
+                <button id="contact-reset-btn" type="button" class="mt-6 rounded-xl border border-white/15 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/10">
+                  Send Another Message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row">
+          <p>© <span id="copyright-year">2026</span> Nirixa Sathavara. All rights reserved.</p>
+          <div class="flex items-center gap-6">
+            <a href="#vault" class="hover:text-white">Vault</a>
+            <a href="#mini-game" class="hover:text-white">Mini-Game</a>
+            <a href="#arsenal" class="hover:text-white">Arsenal</a>
+            <a href="#connect" class="hover:text-white">Connect</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Interactive Creation Details Modal -->
+    <div id="vault-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-950/75 p-4 backdrop-blur-md">
+      <div id="vault-modal-panel" class="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/15 bg-[#0D101B] p-6 text-slate-100 shadow-2xl sm:p-8">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p id="modal-meta" class="text-xs font-medium text-[#EAB308]"></p>
+            <h3 id="modal-title" class="mt-1 font-display text-2xl font-bold text-white sm:text-3xl"></h3>
+          </div>
+          <button id="modal-close-btn" type="button" aria-label="Close creation details" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-200 hover:bg-white/15">
+            ✕
+          </button>
+        </div>
+        <p id="modal-description" class="mt-5 text-base leading-relaxed text-slate-300"></p>
+        <ul id="modal-highlights" class="mt-5 space-y-2 border-t border-white/10 pt-5 text-sm text-slate-300"></ul>
+        <div id="modal-actions" class="mt-7 flex flex-wrap justify-end gap-3 border-t border-white/10 pt-5"></div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        // 1. Scroll Progress Bar
+        var progressBar = document.getElementById('scroll-progress');
+        if (progressBar) {
+          var progressRaf = 0;
+          var updateProgress = function () {
+            var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+            var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+            progressBar.style.transform = 'scaleX(' + ratio + ')';
+            progressRaf = 0;
+          };
+          window.addEventListener('scroll', function () {
+            if (!progressRaf) progressRaf = window.requestAnimationFrame(updateProgress);
+          }, { passive: true });
+          window.addEventListener('resize', updateProgress, { passive: true });
+          updateProgress();
+        }
+
+        // 2. Smooth Scroll & Global Shortcuts (V, G, C)
+        function scrollToSection(id) {
+          var targetEl = document.getElementById(id);
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('[data-scroll-target]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var targetId = btn.getAttribute('data-scroll-target');
+            if (targetId) scrollToSection(targetId);
+          });
+        });
+
+        var mobileMenuBtn = document.getElementById('mobile-menu-toggle');
+        var mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+          mobileMenuBtn.addEventListener('click', function () {
+            var isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+          });
+          document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+            link.addEventListener('click', function () {
+              mobileMenu.classList.add('hidden');
+              mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        window.addEventListener('keydown', function (e) {
+          if (e.metaKey || e.ctrlKey || e.altKey) return;
+          var t = e.target;
+          if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+          var key = e.key.toLowerCase();
+          if (key === 'v') scrollToSection('vault');
+          else if (key === 'g') scrollToSection('mini-game');
+          else if (key === 'c') scrollToSection('connect');
+        });
+
+        // 3. IntersectionObserver Fade-In-Up
+        var revealNodes = document.querySelectorAll('[data-reveal]');
+        var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion || typeof IntersectionObserver === 'undefined') {
+          revealNodes.forEach(function (el) { el.classList.add('fade-in-up-visible'); });
+        } else {
+          var revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('fade-in-up-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+          revealNodes.forEach(function (el) { revealObserver.observe(el); });
+        }
+
+        // 4. 3D Tilt Cards Handler
+        function bindTiltCards() {
+          if (reducedMotion) return;
+          document.querySelectorAll('.tilt-card').forEach(function (card) {
+            if (card.getAttribute('data-tilt-bound') === 'true') return;
+            card.setAttribute('data-tilt-bound', 'true');
+            var maxTilt = Number(card.getAttribute('data-tilt-max') || '7');
+            var glowColor = card.getAttribute('data-tilt-glow') || 'rgba(164, 129, 17, 0.22)';
+            var sheen = card.querySelector('.tilt-sheen');
+            var rim = card.querySelector('.tilt-rim');
+
+            card.addEventListener('mousemove', function (e) {
+              var rect = card.getBoundingClientRect();
+              var px = (e.clientX - rect.left) / rect.width;
+              var py = (e.clientY - rect.top) / rect.height;
+              var rotY = (px - 0.5) * (maxTilt * 2);
+              var rotX = (0.5 - py) * (maxTilt * 2);
+              card.style.transition = 'transform 90ms cubic-bezier(0.16, 1, 0.3, 1)';
+              card.style.transform = 'perspective(1100px) rotateX(' + rotX.toFixed(2) + 'deg) rotateY(' + rotY.toFixed(2) + 'deg) scale3d(1.014, 1.014, 1.014)';
+              if (sheen) {
+                sheen.style.opacity = '1';
+                sheen.style.background = 'radial-gradient(460px circle at ' + (px * 100) + '% ' + (py * 100) + '%, ' + glowColor + ', transparent 62%)';
+              }
+              if (rim) {
+                rim.style.opacity = '1';
+                rim.style.background = 'radial-gradient(280px circle at ' + (px * 100) + '% ' + (py * 100) + '%, rgba(212, 175, 55, 0.35), rgba(34, 211, 238, 0.18) 45%, transparent 72%)';
+              }
+            });
+
+            card.addEventListener('mouseleave', function () {
+              card.style.transition = 'transform 240ms cubic-bezier(0.16, 1, 0.3, 1)';
+              card.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+              if (sheen) sheen.style.opacity = '0';
+              if (rim) rim.style.opacity = '0';
+            });
+          });
+        }
+        bindTiltCards();
+
+        // 5. Starfield & Aurora Background Canvas
+        var starCanvas = document.getElementById('starfield-canvas');
+        if (starCanvas) {
+          var sCtx = starCanvas.getContext('2d');
+          if (sCtx) {
+            var sw = (starCanvas.width = window.innerWidth);
+            var sh = (starCanvas.height = window.innerHeight);
+            var mouse = { x: sw / 2, y: sh / 2, tx: sw / 2, ty: sh / 2, active: false };
+            var palette = ['#F8FAFC', '#D4AF37', '#22D3EE', '#A78BFA'];
+            var makeStars = function () {
+              var count = Math.min(140, Math.max(60, Math.floor((sw * sh) / 14000)));
+              var list = [];
+              for (var i = 0; i < count; i++) {
+                var z = 0.25 + Math.random() * 1.05;
+                list.push({
+                  x: Math.random() * sw,
+                  y: Math.random() * sh,
+                  z: z,
+                  size: 0.75 + z * 1.4,
+                  color: palette[i % palette.length],
+                  alpha: 0.28 + z * 0.55,
+                  vx: (Math.random() - 0.5) * 0.22 * z,
+                  vy: (Math.random() - 0.5) * 0.22 * z,
+                  phase: Math.random() * Math.PI * 2,
+                });
+              }
+              return list;
+            };
+            var stars = makeStars();
+            var sTime = 0;
+            window.addEventListener('resize', function () {
+              sw = starCanvas.width = window.innerWidth;
+              sh = starCanvas.height = window.innerHeight;
+              stars = makeStars();
+            });
+            window.addEventListener('mousemove', function (e) {
+              mouse.tx = e.clientX;
+              mouse.ty = e.clientY;
+              mouse.active = true;
+            }, { passive: true });
+            window.addEventListener('mouseleave', function () { mouse.active = false; });
+
+            var drawStars = function () {
+              sTime += 0.014;
+              sCtx.clearRect(0, 0, sw, sh);
+              mouse.x += (mouse.tx - mouse.x) * 0.055;
+              mouse.y += (mouse.ty - mouse.y) * 0.055;
+              var ox = (mouse.x - sw / 2) / sw;
+              var oy = (mouse.y - sh / 2) / sh;
+
+              var gx = sw * 0.22 - ox * 65 + Math.sin(sTime * 0.5) * 26;
+              var gy = sh * 0.24 - oy * 55 + Math.cos(sTime * 0.4) * 20;
+              var gg = sCtx.createRadialGradient(gx, gy, 0, gx, gy, sw * 0.34);
+              gg.addColorStop(0, 'rgba(164, 129, 17, 0.10)');
+              gg.addColorStop(1, 'rgba(164, 129, 17, 0)');
+              sCtx.fillStyle = gg;
+              sCtx.fillRect(0, 0, sw, sh);
+
+              var cx = sw * 0.78 - ox * 85 + Math.cos(sTime * 0.45) * 30;
+              var cy = sh * 0.65 - oy * 65 + Math.sin(sTime * 0.35) * 22;
+              var cg = sCtx.createRadialGradient(cx, cy, 0, cx, cy, sw * 0.36);
+              cg.addColorStop(0, 'rgba(34, 211, 238, 0.075)');
+              cg.addColorStop(1, 'rgba(34, 211, 238, 0)');
+              sCtx.fillStyle = cg;
+              sCtx.fillRect(0, 0, sw, sh);
+
+              for (var i = 0; i < stars.length; i++) {
+                var s = stars[i];
+                if (!reducedMotion) {
+                  s.x += s.vx;
+                  s.y += s.vy;
+                  s.phase += 0.025 * s.z;
+                  if (s.x < -20) s.x = sw + 20;
+                  if (s.x > sw + 20) s.x = -20;
+                  if (s.y < -20) s.y = sh + 20;
+                  if (s.y > sh + 20) s.y = -20;
+                }
+                var px = s.x - ox * 44 * s.z;
+                var py = s.y - oy * 44 * s.z;
+                sCtx.globalAlpha = s.alpha * (reducedMotion ? 1 : 0.78 + 0.22 * Math.sin(s.phase));
+                sCtx.fillStyle = s.color;
+                sCtx.beginPath();
+                sCtx.arc(px, py, s.size, 0, Math.PI * 2);
+                sCtx.fill();
+
+                if (mouse.active && !reducedMotion) {
+                  var dist = Math.hypot(mouse.x - px, mouse.y - py);
+                  if (dist < 155) {
+                    sCtx.globalAlpha = (1 - dist / 155) * 0.26;
+                    sCtx.strokeStyle = i % 2 === 0 ? '#D4AF37' : '#22D3EE';
+                    sCtx.lineWidth = 0.8;
+                    sCtx.beginPath();
+                    sCtx.moveTo(px, py);
+                    sCtx.lineTo(mouse.x, mouse.y);
+                    sCtx.stroke();
+                  }
+                }
+              }
+              sCtx.globalAlpha = 1;
+              if (!reducedMotion) window.requestAnimationFrame(drawStars);
+            };
+            drawStars();
+          }
+        }
+
+        // 6. Custom Cursor Reticle
+        var cursorRing = document.getElementById('cursor-ring');
+        var cursorDot = document.getElementById('cursor-dot');
+        if (cursorRing && cursorDot && window.matchMedia('(pointer: fine)').matches && !reducedMotion) {
+          cursorRing.classList.remove('hidden');
+          cursorDot.classList.remove('hidden');
+          var mx = -100, my = -100, rx = -100, ry = -100, hoverInteractive = false;
+          window.addEventListener('mousemove', function (e) {
+            mx = e.clientX;
+            my = e.clientY;
+            hoverInteractive = Boolean(e.target && e.target.closest && e.target.closest('a, button, input, textarea, canvas'));
+            cursorDot.style.transform = 'translate3d(' + mx + 'px, ' + my + 'px, 0) translate(-50%, -50%)';
+            cursorDot.style.opacity = '1';
+          }, { passive: true });
+          document.addEventListener('mouseleave', function () {
+            cursorDot.style.opacity = '0';
+            cursorRing.style.opacity = '0';
+          });
+          var animCursor = function () {
+            rx += (mx - rx) * 0.16;
+            ry += (my - ry) * 0.16;
+            cursorRing.style.transform = 'translate3d(' + rx + 'px, ' + ry + 'px, 0) translate(-50%, -50%) scale(' + (hoverInteractive ? 1.55 : 1) + ')';
+            cursorRing.style.opacity = mx < 0 ? '0' : '1';
+            cursorRing.style.borderColor = hoverInteractive ? 'rgba(34, 211, 238, 0.75)' : 'rgba(164, 129, 17, 0.65)';
+            window.requestAnimationFrame(animCursor);
+          };
+          animCursor();
+        }
+
+        // 7. Vault Data, Filter & Modal
+        var CATEGORIES = ['All Creations', 'AI & Productivity', 'Action & Arcade Games', 'Devotional & Lifestyle'];
+        var CREATIONS = [
+          {
+            id: 'mahabali',
+            title: 'Mahabali Panchmukhi Hanuman',
+            category: 'Devotional & Lifestyle',
+            meta: 'Flagship App · 5,000+ Downloads',
+            tagline: 'Digital sanctuary featuring Hanuman Chalisa, Aarti, Bhajans, 108-bead digital Jaap Mala, Virtual Temple, and daily spiritual alerts.',
+            description: 'Designed as a serene, tactile spiritual companion on Android, Mahabali Panchmukhi Hanuman combines synchronized audio recitations, a haptic 108-bead Jaap Mala counter, an interactive Virtual Temple experience, and scheduled daily prayer reminders.',
+            glow: 'rgba(164, 129, 17, 0.22)',
+            highlights: [
+              'Interactive 108-bead digital Jaap Mala with tactile cycle tracking',
+              'Hanuman Chalisa, Aarti, and Bhajan library with offline playback',
+              'Virtual Temple mode with ceremonial diya lighting',
+              'Daily spiritual alerts and festival reminders'
+            ],
+            actions: [{ label: 'Get on Google Play', url: 'https://play.google.com/store/apps/details?id=nirixa.crystal.sathavara', primary: true }],
+            svg: '<svg viewBox="0 0 320 200" class="h-full w-full"><rect width="320" height="200" fill="#0B0E18"/><circle cx="160" cy="100" r="68" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.5"/><circle cx="160" cy="100" r="46" fill="none" stroke="#FACC15" stroke-width="1.2" stroke-dasharray="4 4"/><polygon points="160,44 196,120 124,120" fill="#A48111" opacity="0.85"/><circle cx="160" cy="142" r="14" fill="#FACC15" opacity="0.9"/></svg>'
+          },
+          {
+            id: 'devpulse',
+            title: 'DevPulse AI',
+            category: 'AI & Productivity',
+            meta: 'Featured AI Innovation · Amazon Developer Hackathon',
+            tagline: 'Autonomous self-healing AI developer companion that diagnoses terminal errors and generates patches.',
+            description: 'Built for the Amazon Developer Hackathon (Build, Ship, Shape), DevPulse AI monitors terminal output, diagnoses stack traces and runtime failures, and synthesizes ready-to-apply code patches.',
+            glow: 'rgba(34, 211, 238, 0.18)',
+            highlights: [
+              'Autonomous terminal error diagnosis and root-cause analysis',
+              'Automated patch generation for runtime exceptions',
+              'Built for rapid Build, Ship, Shape cycles',
+              'Live video walkthrough on Devpost & open source on GitHub'
+            ],
+            actions: [
+              { label: 'Watch Demo', url: 'https://devpost.com/software/devpulse-ai-hxtz78', primary: true },
+              { label: 'GitHub Repo', url: 'https://github.com/nirixa2498/devpulse-ai', primary: false }
+            ],
+            svg: '<svg viewBox="0 0 320 200" class="h-full w-full"><rect width="320" height="200" fill="#080D1A"/><polygon points="160,36 226,142 94,142" fill="#0F172A" stroke="#22D3EE" stroke-width="2"/><line x1="40" y1="90" x2="148" y2="90" stroke="#22D3EE" stroke-width="2"/><line x1="172" y1="90" x2="280" y2="70" stroke="#8B5CF6" stroke-width="2"/><line x1="172" y1="104" x2="280" y2="128" stroke="#22D3EE" stroke-width="2"/></svg>'
+          },
+          {
+            id: 'pdf-studio',
+            title: 'PDF Editor, Scanner & AI Sign',
+            category: 'AI & Productivity',
+            meta: 'AI Utility · Offline-First Studio',
+            tagline: 'Offline-first document studio powered by AI PDF Summarizer, AI Background Remover, smart camera scanner, and vector e-signatures.',
+            description: 'A pocket-sized document powerhouse engineered for speed and privacy. Scan paperwork with perspective correction, strip backgrounds with AI segmentation, summarize PDFs, and sign with vector ink.',
+            glow: 'rgba(139, 92, 246, 0.20)',
+            highlights: [
+              'AI PDF Summarizer extracting executive action items',
+              'On-device AI Background Remover for clean cutouts',
+              'Multi-page smart camera scanner with auto-crop',
+              'Crisp vector e-signatures ready for export'
+            ],
+            actions: [{ label: 'Get on Google Play', url: 'https://play.google.com/store/apps/details?id=pdf.docucraft.sign.pro', primary: true }],
+            svg: '<svg viewBox="0 0 320 200" class="h-full w-full"><rect width="320" height="200" fill="#0B0D14"/><rect x="85" y="42" width="110" height="128" rx="8" fill="#141A29" stroke="rgba(255,255,255,0.2)"/><rect x="125" y="30" width="110" height="128" rx="8" fill="#1A2236" stroke="#22D3EE" stroke-width="1.5"/><path d="M90 120 Q160 72 230 105" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/></svg>'
+          },
+          {
+            id: 'tank-warfare',
+            title: 'Tank Plane Warfare',
+            category: 'Action & Arcade Games',
+            meta: 'Action Strategy · Real-Time Combat',
+            tagline: 'Real-time tactical combat game featuring ground tank warfare and aerial dogfights with low-latency touch controls.',
+            description: 'Command armored ground divisions and supersonic air squadrons across shifting battlefields. Engineered for zero-lag 60fps mobile combat with precision steering and projectile physics.',
+            glow: 'rgba(164, 129, 17, 0.22)',
+            highlights: [
+              'Ground tank warfare paired with aerial dogfights',
+              'Low-latency touch controls for arcade reaction times',
+              'Custom explosion particles and ballistic trajectories',
+              'Optimized 60fps rendering across Android devices'
+            ],
+            actions: [{ label: 'Play on Google Play', url: 'https://play.google.com/store/apps/details?id=nirixa.plane.sathavara&pcampaignid=web_share', primary: true }],
+            svg: '<svg viewBox="0 0 320 200" class="h-full w-full"><rect width="320" height="200" fill="#070A12"/><line x1="20" y1="150" x2="300" y2="150" stroke="#A48111" stroke-width="1.5"/><rect x="70" y="124" width="66" height="22" rx="4" fill="#1E293B" stroke="#D4AF37" stroke-width="1.5"/><line x1="126" y1="130" x2="174" y2="116" stroke="#D4AF37" stroke-width="3"/><polygon points="220,52 260,72 204,76" fill="#0F172A" stroke="#22D3EE" stroke-width="1.8"/></svg>'
+          },
+          {
+            id: 'shiva-rock',
+            title: 'Tic Tac Toe: Shiva X Rock',
+            category: 'Action & Arcade Games',
+            meta: 'Strategy Arena · Multi-Tier AI',
+            tagline: 'Stylized 1v1 board battle featuring custom animated themes and multi-tier smart AI opponents.',
+            description: 'A sleek reinvention of classic tactical grid combat. Challenge friends locally or face calibrated AI tiers wrapped in animated stone-and-neon arena skins.',
+            glow: 'rgba(34, 211, 238, 0.18)',
+            highlights: [
+              'Multi-tier smart AI from Beginner to Grandmaster',
+              'Local 1v1 pass-and-play duel mode',
+              'Custom animated board themes and win-line effects',
+              'Crisp synthesized sound cues'
+            ],
+            actions: [{ label: 'Play on Google Play', url: 'https://play.google.com/store/apps/details?id=nirixa.shiva_rock.sathavara', primary: true }],
+            svg: '<svg viewBox="0 0 320 200" class="h-full w-full"><rect width="320" height="200" fill="#0A0E17"/><line x1="135" y1="36" x2="135" y2="164" stroke="#D4AF37" stroke-width="1.5"/><line x1="185" y1="36" x2="185" y2="164" stroke="#D4AF37" stroke-width="1.5"/><line x1="95" y1="78" x2="225" y2="78" stroke="#D4AF37" stroke-width="1.5"/><line x1="95" y1="122" x2="225" y2="122" stroke="#D4AF37" stroke-width="1.5"/><circle cx="160" cy="100" r="14" fill="none" stroke="#22D3EE" stroke-width="2.5"/><path d="M104 46 L124 66 M124 46 L104 66" stroke="#FACC15" stroke-width="2.5"/></svg>'
+          }
+        ];
+
+        var ARCADE_COLLECTION = {
+          title: 'Arcade Universe Collection',
+          category: 'Action & Arcade Games',
+          meta: 'Google Play Arcade Hits · 4 Live Titles',
+          tagline: 'Showcase banner featuring Road Cross: Chicken Traffic Run, Space Meteor Shoot, Rainbow Ball Sort, and Dino Speed Rush.',
+          description: 'Four distinct arcade experiences crafted around tight feedback loops, snappy one-hand controls, and vibrant visual clarity.',
+          highlights: [
+            'Road Cross: Chicken Traffic Run — Precision lane-hopping through traffic grids',
+            'Space Meteor Shoot — Rapid-fire orbital defense against asteroid swarms',
+            'Rainbow Ball Sort — Logic puzzle with smooth chromatic physics',
+            'Dino Speed Rush — High-velocity endless runner with escalating tempo'
+          ],
+          actions: [{ label: 'Explore All Arcade Games', url: 'https://play.google.com/store/apps/developer?id=Nirixa+Sathavara', primary: true }],
+          subGames: [
+            { title: 'Road Cross: Chicken Traffic Run', genre: 'Endless Reflex Arcade', summary: 'Dodge multi-lane traffic grids and time every hop across dynamic intersections.', url: 'https://play.google.com/store/apps/details?id=crosser.road.cross' },
+            { title: 'Space Meteor Shoot', genre: 'Orbital Blaster', summary: 'Pilot an interceptor starfighter and shatter incoming asteroid swarms.', url: 'https://play.google.com/store/apps/details?id=nirixa.space.sathavara&pcampaignid=web_share' },
+            { title: 'Rainbow Ball Sort', genre: 'Logic & Color Puzzle', summary: 'Organize luminous spheres across glass tubes with fluid physics.', url: 'https://play.google.com/store/apps/details?id=nirixa.mix.sathavara&pcampaignid=web_share' },
+            { title: 'Dino Speed Rush', genre: 'Turbo Endless Runner', summary: 'Sprint, vault, and chain speed boosts through accelerating terrain.', url: 'https://play.google.com/store/apps/details?id=nirixa.run.sathavara&pcampaignid=web_share' }
+          ]
+        };
+
+        var activeCategory = 'All Creations';
+        var tabsEl = document.getElementById('vault-tabs');
+        var gridEl = document.getElementById('vault-grid');
+        var collectionEl = document.getElementById('vault-collection');
+
+        var modalEl = document.getElementById('vault-modal');
+        var modalTitle = document.getElementById('modal-title');
+        var modalMeta = document.getElementById('modal-meta');
+        var modalDesc = document.getElementById('modal-description');
+        var modalHighlights = document.getElementById('modal-highlights');
+        var modalActions = document.getElementById('modal-actions');
+        var modalCloseBtn = document.getElementById('modal-close-btn');
+
+        function openModal(item) {
+          if (!modalEl || !modalTitle || !modalMeta || !modalDesc || !modalHighlights || !modalActions) return;
+          modalMeta.textContent = item.category + ' · ' + item.meta;
+          modalTitle.textContent = item.title;
+          modalDesc.textContent = item.description;
+          modalHighlights.innerHTML = item.highlights.map(function (h) { return '<li>• ' + h + '</li>'; }).join('');
+          modalActions.innerHTML = item.actions.map(function (a) {
+            var cls = a.primary
+              ? 'bg-[#D4AF37] text-slate-950 hover:bg-[#E5C158]'
+              : 'border border-white/15 text-white hover:bg-white/10';
+            return '<a href="' + a.url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors ' + cls + '">' + a.label + '</a>';
+          }).join('');
+          modalEl.classList.remove('hidden');
+          modalEl.classList.add('flex');
+        }
+
+        function closeModal() {
+          if (!modalEl) return;
+          modalEl.classList.add('hidden');
+          modalEl.classList.remove('flex');
+        }
+
+        if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+        if (modalEl) {
+          modalEl.addEventListener('click', function (e) {
+            if (e.target === modalEl) closeModal();
+          });
+        }
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeModal();
+        });
+
+        function renderVault() {
+          if (!tabsEl || !gridEl || !collectionEl) return;
+
+          tabsEl.innerHTML = '';
+          CATEGORIES.forEach(function (cat) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('role', 'tab');
+            var selected = cat === activeCategory;
+            btn.setAttribute('aria-selected', String(selected));
+            btn.className = 'rounded-lg px-3.5 py-2 text-xs font-semibold transition-all duration-150 whitespace-nowrap shrink-0 ' +
+              (selected ? 'bg-[#D4AF37] text-slate-950 shadow-sm' : 'text-slate-300 hover:bg-white/10 hover:text-white');
+            btn.textContent = cat;
+            btn.addEventListener('click', function () {
+              activeCategory = cat;
+              renderVault();
+            });
+            tabsEl.appendChild(btn);
+          });
+
+          var list = activeCategory === 'All Creations'
+            ? CREATIONS
+            : CREATIONS.filter(function (c) { return c.category === activeCategory; });
+
+          gridEl.innerHTML = '';
+          list.forEach(function (item) {
+            var card = document.createElement('div');
+            card.setAttribute('data-tilt-max', '7');
+            card.setAttribute('data-tilt-glow', item.glow);
+            card.className = 'tilt-card group flex h-full flex-col rounded-2xl border border-white/10 bg-[#0C0F1A]/85 backdrop-blur-xl hover:border-[#D4AF37]/60';
+
+            var actionHtml = item.actions.map(function (a) {
+              var cls = a.primary
+                ? 'bg-[#D4AF37] text-slate-950 hover:bg-[#E7C65B]'
+                : 'border border-white/15 text-slate-200 hover:bg-white/10';
+              return '<a href="' + a.url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ' + cls + '">' + a.label + '</a>';
+            }).join('');
+
+            card.innerHTML =
+              '<div class="tilt-sheen"></div><div class="tilt-rim"></div>' +
+              '<div class="relative aspect-[4/3] w-full overflow-hidden border-b border-white/10 bg-slate-900">' + item.svg + '</div>' +
+              '<div style="transform: translateZ(14px)" class="flex flex-1 flex-col justify-between p-6">' +
+                '<div>' +
+                  '<div class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-400"><span>' + item.category + '</span><span>·</span><span class="text-[#EAB308]">' + item.meta + '</span></div>' +
+                  '<h3 class="mt-2.5 font-display text-xl font-bold tracking-tight text-white">' + item.title + '</h3>' +
+                  '<p class="mt-2.5 text-sm leading-relaxed text-slate-300">' + item.tagline + '</p>' +
+                '</div>' +
+                '<div class="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4">' +
+                  '<div class="flex flex-wrap items-center gap-2">' + actionHtml + '</div>' +
+                  '<button type="button" class="vault-detail-btn inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white">Details</button>' +
+                '</div>' +
+              '</div>';
+
+            var detailBtn = card.querySelector('.vault-detail-btn');
+            if (detailBtn) {
+              detailBtn.addEventListener('click', function () { openModal(item); });
+            }
+            gridEl.appendChild(card);
+          });
+
+          collectionEl.innerHTML = '';
+          if (activeCategory === 'All Creations' || activeCategory === 'Action & Arcade Games') {
+            var banner = document.createElement('div');
+            banner.setAttribute('data-tilt-max', '4');
+            banner.setAttribute('data-tilt-glow', 'rgba(164, 129, 17, 0.22)');
+            banner.className = 'tilt-card rounded-2xl border border-white/12 bg-[#0C0F1A]/90 p-6 backdrop-blur-xl hover:border-[#D4AF37]/50 sm:p-8';
+
+            var subHtml = ARCADE_COLLECTION.subGames.map(function (sub, idx) {
+              return '<a href="' + sub.url + '" target="_blank" rel="noopener noreferrer" class="flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#D4AF37]/40">' +
+                '<div>' +
+                  '<span class="font-mono-tabular text-xs font-semibold text-cyan-400">0' + (idx + 1) + '</span>' +
+                  '<p class="mt-2 font-display text-base font-bold text-white">' + sub.title + '</p>' +
+                  '<p class="mt-1 text-xs font-medium text-slate-400">' + sub.genre + '</p>' +
+                '</div>' +
+                '<p class="mt-2.5 text-xs leading-relaxed text-slate-300">' + sub.summary + '</p>' +
+              '</a>';
+            }).join('');
+
+            banner.innerHTML =
+              '<div class="tilt-sheen"></div><div class="tilt-rim"></div>' +
+              '<div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">' +
+                '<div class="max-w-2xl space-y-2">' +
+                  '<p class="text-xs font-medium text-[#EAB308]">' + ARCADE_COLLECTION.category + ' · ' + ARCADE_COLLECTION.meta + '</p>' +
+                  '<h3 class="font-display text-2xl font-bold text-white">' + ARCADE_COLLECTION.title + '</h3>' +
+                  '<p class="text-sm leading-relaxed text-slate-300">' + ARCADE_COLLECTION.tagline + '</p>' +
+                '</div>' +
+                '<div class="flex flex-wrap items-center gap-3">' +
+                  '<button id="collection-detail-btn" type="button" class="rounded-xl border border-white/15 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-white/10">Details</button>' +
+                  '<a href="' + ARCADE_COLLECTION.actions[0].url + '" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-[#D4AF37] px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-[#E7C65B]">Explore All Arcade Games</a>' +
+                '</div>' +
+              '</div>' +
+              '<div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">' + subHtml + '</div>';
+
+            var cBtn = banner.querySelector('#collection-detail-btn');
+            if (cBtn) cBtn.addEventListener('click', function () { openModal(ARCADE_COLLECTION); });
+            collectionEl.appendChild(banner);
+          }
+
+          bindTiltCards();
+        }
+        renderVault();
+
+        // 8. Playable HTML5 Canvas Space Meteor Dodge Mini-Game
+        var gameCanvas = document.getElementById('game-canvas');
+        var hudScore = document.getElementById('hud-score');
+        var hudBest = document.getElementById('hud-best');
+        var hudWave = document.getElementById('hud-wave');
+        var hudShields = document.getElementById('hud-shields');
+        var overlayTitle = document.getElementById('overlay-title');
+        var overlayPaused = document.getElementById('overlay-paused');
+        var overlayOver = document.getElementById('overlay-gameover');
+        var overScoreEl = document.getElementById('gameover-score');
+        var overWaveEl = document.getElementById('gameover-wave');
+        var overBestEl = document.getElementById('gameover-best');
+        var startBtn = document.getElementById('game-start-btn');
+        var pauseBtn = document.getElementById('game-pause-btn');
+        var muteBtn = document.getElementById('game-mute-btn');
+        var overlayStartBtn = document.getElementById('overlay-start-btn');
+        var overlayResumeBtn = document.getElementById('overlay-resume-btn');
+        var overlayRestartBtn = document.getElementById('overlay-restart-btn');
+
+        if (gameCanvas) {
+          var gCtx = gameCanvas.getContext('2d');
+          var BEST_KEY = 'nirixa_meteor_dodge_best';
+          var bestScore = 0;
+          try { bestScore = Number.parseInt(window.localStorage.getItem(BEST_KEY) || '0', 10) || 0; } catch (err) {}
+          if (hudBest) hudBest.textContent = String(bestScore);
+
+          var audioCtx = null;
+          var isMuted = false;
+          function playBeep(freq, dur, type, vol) {
+            if (isMuted) return;
+            try {
+              if (!audioCtx) {
+                var AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+              }
+              if (!audioCtx) return;
+              if (audioCtx.state === 'suspended') audioCtx.resume();
+              var osc = audioCtx.createOscillator();
+              var gain = audioCtx.createGain();
+              osc.type = type || 'sine';
+              osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+              gain.gain.setValueAtTime(vol || 0.08, audioCtx.currentTime);
+              gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start();
+              osc.stop(audioCtx.currentTime + dur);
+            } catch (err) {}
+          }
+
+          var mode = 'TITLE_MENU';
+          var score = 0, shields = 3, wave = 1;
+          var player = { x: 420, y: 360, radius: 16, invuln: 0 };
+          var keys = {};
+          var pointer = { active: false, x: 420, y: 360 };
+          var meteors = [], collectibles = [], particles = [];
+          var gStars = [];
+          for (var si = 0; si < 55; si++) {
+            gStars.push({ x: Math.random() * 840, y: Math.random() * 440, speed: 0.7 + Math.random() * 2.2, size: 0.8 + Math.random() * 1.6 });
+          }
+          var spawnTimer = 0, coreTimer = 1.5, scoreTick = 0, shake = 0;
+
+          function syncHud() {
+            if (hudScore) hudScore.textContent = String(score);
+            if (hudBest) hudBest.textContent = String(bestScore);
+            if (hudWave) hudWave.textContent = String(wave);
+            if (hudShields) {
+              var st = shields >= 2 ? 'STABLE' : shields === 1 ? 'CRITICAL' : 'DEPLETED';
+              hudShields.textContent = 'Shields: ' + shields + '/3 · ' + st;
+            }
+          }
+
+          function syncOverlays() {
+            if (overlayTitle) { overlayTitle.classList.toggle('hidden', mode !== 'TITLE_MENU'); overlayTitle.classList.toggle('flex', mode === 'TITLE_MENU'); }
+            if (overlayPaused) { overlayPaused.classList.toggle('hidden', mode !== 'PAUSED'); overlayPaused.classList.toggle('flex', mode === 'PAUSED'); }
+            if (overlayOver) { overlayOver.classList.toggle('hidden', mode !== 'GAME_OVER'); overlayOver.classList.toggle('flex', mode === 'GAME_OVER'); }
+            if (pauseBtn) {
+              var showPause = mode === 'PLAYING' || mode === 'PAUSED';
+              pauseBtn.classList.toggle('hidden', !showPause);
+              pauseBtn.classList.toggle('inline-flex', showPause);
+              pauseBtn.textContent = mode === 'PAUSED' ? 'Resume' : 'Pause';
+            }
+            if (startBtn) startBtn.textContent = mode === 'TITLE_MENU' ? 'Start Game' : 'Restart';
+          }
+
+          function startGame() {
+            player = { x: gameCanvas.width / 2, y: gameCanvas.height - 72, radius: 16, invuln: 1.0 };
+            meteors = []; collectibles = []; particles = [];
+            spawnTimer = 0; coreTimer = 1.5; scoreTick = 0; shake = 0;
+            pointer.active = false;
+            score = 0; shields = 3; wave = 1; mode = 'PLAYING';
+            syncHud(); syncOverlays();
+            playBeep(520, 0.14, 'triangle', 0.09);
+          }
+
+          function togglePause() {
+            if (mode === 'PLAYING') { mode = 'PAUSED'; syncOverlays(); playBeep(320, 0.1, 'sine', 0.06); }
+            else if (mode === 'PAUSED') { mode = 'PLAYING'; syncOverlays(); playBeep(480, 0.1, 'sine', 0.06); }
+          }
+
+          if (startBtn) startBtn.addEventListener('click', startGame);
+          if (overlayStartBtn) overlayStartBtn.addEventListener('click', startGame);
+          if (overlayRestartBtn) overlayRestartBtn.addEventListener('click', startGame);
+          if (pauseBtn) pauseBtn.addEventListener('click', togglePause);
+          if (overlayResumeBtn) overlayResumeBtn.addEventListener('click', togglePause);
+          if (muteBtn) {
+            muteBtn.addEventListener('click', function () {
+              isMuted = !isMuted;
+              muteBtn.textContent = isMuted ? 'Audio Muted' : 'Audio On';
+            });
+          }
+
+          window.addEventListener('keydown', function (e) {
+            var t = e.target;
+            if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+            if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].indexOf(e.key) !== -1 && (mode === 'PLAYING' || mode === 'PAUSED')) {
+              e.preventDefault();
+            }
+            if (e.key === ' ' || e.key.toLowerCase() === 'p') {
+              if (mode === 'PLAYING' || mode === 'PAUSED') togglePause();
+            }
+            keys[e.key.toLowerCase()] = true;
+          });
+          window.addEventListener('keyup', function (e) { keys[e.key.toLowerCase()] = false; });
+
+          function setPointer(clientX, clientY) {
+            var rect = gameCanvas.getBoundingClientRect();
+            pointer.active = true;
+            pointer.x = (clientX - rect.left) * (gameCanvas.width / rect.width);
+            pointer.y = (clientY - rect.top) * (gameCanvas.height / rect.height);
+          }
+          gameCanvas.addEventListener('mousemove', function (e) { if (mode === 'PLAYING') setPointer(e.clientX, e.clientY); });
+          gameCanvas.addEventListener('mouseleave', function () { pointer.active = false; });
+          gameCanvas.addEventListener('touchstart', function (e) { if (e.touches[0] && mode === 'PLAYING') setPointer(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+          gameCanvas.addEventListener('touchmove', function (e) { if (e.touches[0] && mode === 'PLAYING') { e.preventDefault(); setPointer(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
+          gameCanvas.addEventListener('touchend', function () { pointer.active = false; });
+
+          function emitBurst(x, y, color, count) {
+            for (var i = 0; i < count; i++) {
+              var a = Math.random() * Math.PI * 2;
+              var sp = 30 + Math.random() * 140;
+              particles.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.45 + Math.random() * 0.3, maxLife: 0.75, color: color, size: 1.5 + Math.random() * 2.5 });
+            }
+          }
+
+          var lastTs = performance.now();
+          function gameTick(now) {
+            var dt = Math.min(0.05, (now - lastTs) / 1000);
+            lastTs = now;
+            var w = gameCanvas.width, h = gameCanvas.height;
+
+            for (var i = 0; i < gStars.length; i++) {
+              gStars[i].y += gStars[i].speed * (mode === 'PLAYING' ? 65 : 22) * dt;
+              if (gStars[i].y > h) { gStars[i].y = -4; gStars[i].x = Math.random() * w; }
+            }
+
+            if (mode === 'PLAYING') {
+              if (player.invuln > 0) player.invuln = Math.max(0, player.invuln - dt);
+              if (shake > 0) shake = Math.max(0, shake - dt * 28);
+
+              var mx = 0, my = 0;
+              if (keys['arrowleft'] || keys['a']) mx -= 1;
+              if (keys['arrowright'] || keys['d']) mx += 1;
+              if (keys['arrowup'] || keys['w']) my -= 1;
+              if (keys['arrowdown'] || keys['s']) my += 1;
+              if (mx !== 0 || my !== 0) {
+                var mg = Math.hypot(mx, my);
+                player.x += (mx / mg) * 360 * dt;
+                player.y += (my / mg) * 360 * dt;
+              } else if (pointer.active) {
+                player.x += (pointer.x - player.x) * Math.min(1, dt * 11);
+                player.y += (pointer.y - player.y) * Math.min(1, dt * 11);
+              }
+              player.x = Math.max(player.radius + 8, Math.min(w - player.radius - 8, player.x));
+              player.y = Math.max(player.radius + 16, Math.min(h - player.radius - 14, player.y));
+
+              if (Math.random() < 0.75) {
+                particles.push({ x: player.x + (Math.random() - 0.5) * 7, y: player.y + player.radius + 2, vx: (Math.random() - 0.5) * 24, vy: 110, life: 0.22, maxLife: 0.22, color: Math.random() > 0.4 ? '#22D3EE' : '#D4AF37', size: 2 });
+              }
+
+              scoreTick += dt;
+              if (scoreTick >= 0.2) {
+                scoreTick = 0;
+                score += 2;
+                var nw = 1 + Math.floor(score / 180);
+                if (nw > wave) { wave = nw; playBeep(660, 0.16, 'triangle', 0.08); }
+                syncHud();
+              }
+
+              spawnTimer += dt;
+              if (spawnTimer >= Math.max(0.24, 0.72 - (wave - 1) * 0.07)) {
+                spawnTimer = 0;
+                var rad = 14 + Math.random() * 20;
+                var verts = [];
+                var sides = 7 + Math.floor(Math.random() * 4);
+                for (var vi = 0; vi < sides; vi++) verts.push(0.72 + Math.random() * 0.42);
+                var sc = 1 + (wave - 1) * 0.16;
+                meteors.push({ x: rad + Math.random() * (w - rad * 2), y: -rad - 10, radius: rad, vx: (Math.random() - 0.5) * 75 * sc, vy: (155 + Math.random() * 125) * sc, angle: Math.random() * 6, spin: (Math.random() - 0.5) * 3.2, verts: verts, tint: Math.random() > 0.35 ? 'violet' : 'amber' });
+              }
+
+              coreTimer -= dt;
+              if (coreTimer <= 0) {
+                coreTimer = 2.6 + Math.random() * 1.4;
+                collectibles.push({ x: 28 + Math.random() * (w - 56), y: -20, vy: 135 + Math.random() * 55, radius: 10, kind: shields < 3 && Math.random() < 0.24 ? 'shield' : 'core', pulse: 0 });
+              }
+
+              for (var mi = meteors.length - 1; mi >= 0; mi--) {
+                var m = meteors[mi];
+                m.x += m.vx * dt; m.y += m.vy * dt; m.angle += m.spin * dt;
+                if (m.x < m.radius && m.vx < 0) m.vx *= -1;
+                if (m.x > w - m.radius && m.vx > 0) m.vx *= -1;
+                if (Math.hypot(m.x - player.x, m.y - player.y) < m.radius * 0.82 + player.radius * 0.78 && player.invuln <= 0) {
+                  emitBurst(player.x, player.y, '#EF4444', 18);
+                  meteors.splice(mi, 1);
+                  shake = 10; player.invuln = 1.2; shields -= 1;
+                  if (shields <= 0) {
+                    mode = 'GAME_OVER';
+                    playBeep(160, 0.35, 'sawtooth', 0.09);
+                    if (score > bestScore) {
+                      bestScore = score;
+                      try { window.localStorage.setItem(BEST_KEY, String(bestScore)); } catch (err) {}
+                    }
+                    if (overScoreEl) overScoreEl.textContent = String(score);
+                    if (overWaveEl) overWaveEl.textContent = String(wave);
+                    if (overBestEl) overBestEl.textContent = String(bestScore);
+                    syncOverlays();
+                  } else {
+                    playBeep(210, 0.18, 'sawtooth', 0.07);
+                  }
+                  syncHud();
+                  continue;
+                }
+                if (m.y > h + m.radius + 30) meteors.splice(mi, 1);
+              }
+
+              for (var ci = collectibles.length - 1; ci >= 0; ci--) {
+                var c = collectibles[ci];
+                c.y += c.vy * dt; c.pulse += dt * 5;
+                if (Math.hypot(c.x - player.x, c.y - player.y) < c.radius + player.radius) {
+                  if (c.kind === 'shield') {
+                    shields = Math.min(3, shields + 1);
+                    emitBurst(c.x, c.y, '#22D3EE', 14);
+                    playBeep(740, 0.14, 'sine', 0.08);
+                  } else {
+                    score += 25;
+                    emitBurst(c.x, c.y, '#D4AF37', 14);
+                    playBeep(880, 0.12, 'triangle', 0.07);
+                  }
+                  syncHud();
+                  collectibles.splice(ci, 1);
+                  continue;
+                }
+                if (c.y > h + 30) collectibles.splice(ci, 1);
+              }
+
+              for (var pi = particles.length - 1; pi >= 0; pi--) {
+                particles[pi].x += particles[pi].vx * dt;
+                particles[pi].y += particles[pi].vy * dt;
+                particles[pi].life -= dt;
+                if (particles[pi].life <= 0) particles.splice(pi, 1);
+              }
+            }
+
+            if (gCtx) {
+              gCtx.save();
+              if (shake > 0) gCtx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+              var grad = gCtx.createLinearGradient(0, 0, 0, h);
+              grad.addColorStop(0, '#05070D'); grad.addColorStop(1, '#0B1020');
+              gCtx.fillStyle = grad; gCtx.fillRect(0, 0, w, h);
+
+              gCtx.strokeStyle = 'rgba(34, 211, 238, 0.05)'; gCtx.lineWidth = 1;
+              for (var gx = 0; gx < w; gx += 60) { gCtx.beginPath(); gCtx.moveTo(gx, 0); gCtx.lineTo(gx, h); gCtx.stroke(); }
+              for (var gy = 0; gy < h; gy += 60) { gCtx.beginPath(); gCtx.moveTo(0, gy); gCtx.lineTo(w, gy); gCtx.stroke(); }
+
+              for (var si2 = 0; si2 < gStars.length; si2++) {
+                var gs = gStars[si2];
+                gCtx.fillStyle = gs.size > 1.8 ? 'rgba(212, 175, 55, 0.7)' : 'rgba(226, 232, 240, 0.55)';
+                gCtx.beginPath(); gCtx.arc(gs.x, gs.y, gs.size, 0, Math.PI * 2); gCtx.fill();
+              }
+
+              for (var ci2 = 0; ci2 < collectibles.length; ci2++) {
+                var col = collectibles[ci2];
+                var pr = col.radius + Math.sin(col.pulse) * 2;
+                gCtx.save(); gCtx.translate(col.x, col.y);
+                gCtx.strokeStyle = col.kind === 'shield' ? '#22D3EE' : '#FACC15';
+                gCtx.lineWidth = 2;
+                gCtx.fillStyle = col.kind === 'shield' ? '#0891B2' : '#A48111';
+                gCtx.beginPath(); gCtx.moveTo(0, -pr); gCtx.lineTo(pr, 0); gCtx.lineTo(0, pr); gCtx.lineTo(-pr, 0); gCtx.closePath();
+                gCtx.fill(); gCtx.stroke(); gCtx.restore();
+              }
+
+              for (var mi2 = 0; mi2 < meteors.length; mi2++) {
+                var mt = meteors[mi2];
+                gCtx.save(); gCtx.translate(mt.x, mt.y); gCtx.rotate(mt.angle); gCtx.beginPath();
+                for (var vi2 = 0; vi2 < mt.verts.length; vi2++) {
+                  var ang = (vi2 / mt.verts.length) * Math.PI * 2;
+                  var vr = mt.radius * mt.verts[vi2];
+                  if (vi2 === 0) gCtx.moveTo(Math.cos(ang) * vr, Math.sin(ang) * vr);
+                  else gCtx.lineTo(Math.cos(ang) * vr, Math.sin(ang) * vr);
+                }
+                gCtx.closePath();
+                gCtx.fillStyle = mt.tint === 'violet' ? '#1E1635' : '#261C10'; gCtx.fill();
+                gCtx.strokeStyle = mt.tint === 'violet' ? '#8B5CF6' : '#D4AF37'; gCtx.lineWidth = 2; gCtx.stroke();
+                gCtx.restore();
+              }
+
+              for (var pi2 = 0; pi2 < particles.length; pi2++) {
+                var pt = particles[pi2];
+                gCtx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+                gCtx.fillStyle = pt.color;
+                gCtx.beginPath(); gCtx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); gCtx.fill();
+              }
+              gCtx.globalAlpha = 1;
+
+              var blink = player.invuln > 0 && Math.floor(player.invuln * 14) % 2 === 0;
+              if (!blink) {
+                gCtx.save(); gCtx.translate(player.x, player.y);
+                gCtx.fillStyle = '#0F172A'; gCtx.strokeStyle = '#D4AF37'; gCtx.lineWidth = 2;
+                gCtx.beginPath();
+                gCtx.moveTo(0, -player.radius - 4);
+                gCtx.lineTo(player.radius + 2, player.radius);
+                gCtx.lineTo(5, player.radius - 5);
+                gCtx.lineTo(0, player.radius + 2);
+                gCtx.lineTo(-5, player.radius - 5);
+                gCtx.lineTo(-player.radius - 2, player.radius);
+                gCtx.closePath(); gCtx.fill(); gCtx.stroke();
+                gCtx.fillStyle = '#22D3EE';
+                gCtx.beginPath(); gCtx.ellipse(0, -2, 3.5, 7, 0, 0, Math.PI * 2); gCtx.fill();
+                gCtx.restore();
+              }
+              gCtx.restore();
+            }
+            window.requestAnimationFrame(gameTick);
+          }
+          window.requestAnimationFrame(gameTick);
+        }
+
+        // 9. Contact Form Validation & Email Copy
+        var copyEmailBtn = document.getElementById('copy-email-btn');
+        if (copyEmailBtn) {
+          copyEmailBtn.addEventListener('click', function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText('nirixasathavara2498@gmail.com').then(function () {
+                copyEmailBtn.textContent = 'Copied';
+                window.setTimeout(function () { copyEmailBtn.textContent = 'Copy'; }, 2200);
+              }).catch(function () {});
+            }
+          });
+        }
+
+        var contactForm = document.getElementById('contact-form');
+        var contactSuccess = document.getElementById('contact-success');
+        var contactSuccessText = document.getElementById('contact-success-text');
+        var contactError = document.getElementById('contact-error');
+        var contactResetBtn = document.getElementById('contact-reset-btn');
+        var nameInput = document.getElementById('contact-name');
+        var emailInput = document.getElementById('contact-email');
+        var ideaInput = document.getElementById('contact-idea');
+
+        if (contactForm && contactSuccess && contactError && nameInput && emailInput && ideaInput) {
+          contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var n = nameInput.value.trim();
+            var em = emailInput.value.trim();
+            var id = ideaInput.value.trim();
+            if (!n || !em || !id) {
+              contactError.textContent = 'Please complete your name, email, and project idea.';
+              contactError.classList.remove('hidden');
+              return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+              contactError.textContent = 'Please enter a valid email address.';
+              contactError.classList.remove('hidden');
+              return;
+            }
+            contactError.classList.add('hidden');
+            contactForm.classList.add('hidden');
+            if (contactSuccessText) {
+              contactSuccessText.textContent = 'Thank you, ' + n + '. Your project brief has been prepared for Nirixa Sathavara. Expect a reply at ' + em + ' soon.';
+            }
+            contactSuccess.classList.remove('hidden');
+            contactSuccess.classList.add('flex');
+          });
+        }
+
+        if (contactResetBtn && contactForm && contactSuccess && nameInput && emailInput && ideaInput) {
+          contactResetBtn.addEventListener('click', function () {
+            nameInput.value = ''; emailInput.value = ''; ideaInput.value = '';
+            contactSuccess.classList.add('hidden');
+            contactSuccess.classList.remove('flex');
+            contactForm.classList.remove('hidden');
+          });
+        }
+
+        var yearEl = document.getElementById('copyright-year');
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+      })();
+    </script>
   </body>
 </html>
