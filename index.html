@@ -21,6 +21,34 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        function loadStaticBuild() {
+          if (window.__NIRIXA_APP_MOUNTED__ || window.__NIRIXA_GH_LOADING__) return;
+          window.__NIRIXA_GH_LOADING__ = true;
+          var link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = './public/gh-pages/app.css';
+          document.head.appendChild(link);
+          var mod = document.createElement('script');
+          mod.type = 'module';
+          mod.src = './public/gh-pages/app.js';
+          document.head.appendChild(mod);
+        }
+        if (
+          window.location.hostname.endsWith('.github.io') ||
+          window.location.protocol === 'file:'
+        ) {
+          loadStaticBuild();
+        } else {
+          window.addEventListener('DOMContentLoaded', function () {
+            window.setTimeout(function () {
+              if (!window.__NIRIXA_APP_MOUNTED__) loadStaticBuild();
+            }, 400);
+          });
+        }
+      })();
+    </script>
   </head>
   <body class="bg-slate-50 text-slate-900 dark:bg-[#06070B] dark:text-slate-100 antialiased selection:bg-[#A48111]/30 selection:text-[#FACC15]">
     <div id="root"></div>
