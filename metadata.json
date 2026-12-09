@@ -1,0 +1,6 @@
+{
+  "name": "Nirixa Sathavara — Digital Studio & App Vault",
+  "description": "Interactive 8D digital studio and app showcase for Nirixa Sathavara, Android & AI app creator and indie game developer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
