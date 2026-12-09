@@ -109,6 +109,50 @@
         animation: float-8d 5.5s ease-in-out infinite;
       }
 
+      @keyframes marquee-scroll-left {
+        0% {
+          transform: translate3d(0, 0, 0);
+        }
+        100% {
+          transform: translate3d(-50%, 0, 0);
+        }
+      }
+
+      @keyframes marquee-scroll-right {
+        0% {
+          transform: translate3d(-50%, 0, 0);
+        }
+        100% {
+          transform: translate3d(0, 0, 0);
+        }
+      }
+
+      .marquee-track-left {
+        display: flex;
+        width: max-content;
+        animation: marquee-scroll-left 44s linear infinite;
+        will-change: transform;
+      }
+
+      .marquee-track-right {
+        display: flex;
+        width: max-content;
+        animation: marquee-scroll-right 48s linear infinite;
+        will-change: transform;
+      }
+
+      .marquee-row:hover .marquee-track-left,
+      .marquee-row:hover .marquee-track-right,
+      .marquee-row:focus-within .marquee-track-left,
+      .marquee-row:focus-within .marquee-track-right {
+        animation-play-state: paused;
+      }
+
+      .marquee-fade-mask {
+        -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+        mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+      }
+
       .tilt-card {
         position: relative;
         overflow: hidden;
@@ -313,30 +357,45 @@
               <div
                 data-tilt-max="9"
                 data-tilt-glow="rgba(34, 211, 238, 0.24)"
-                class="tilt-card flex h-full min-h-[300px] items-center justify-center rounded-2xl border border-white/15 bg-gradient-to-br from-[#070910] via-[#0D1324] to-[#1D1508] p-6 shadow-2xl"
+                class="tilt-card flex h-full min-h-[290px] items-center justify-center rounded-2xl border border-white/15 bg-gradient-to-br from-[#060810] via-[#0D1324] to-[#1D1508] p-4 shadow-2xl"
               >
                 <div class="tilt-sheen"></div>
                 <div class="tilt-rim"></div>
-                <svg viewBox="0 0 420 320" class="h-full w-full max-h-[310px]" aria-label="3D obsidian and brushed gold geometric studio sculpture">
+                <svg viewBox="0 0 460 340" class="h-full w-full max-h-[320px]" aria-label="3D obsidian and brushed gold geometric studio emblem">
                   <defs>
+                    <radialGradient id="heroBgGlow" cx="50%" cy="46%" r="55%">
+                      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.22" />
+                      <stop offset="55%" stop-color="#22D3EE" stop-opacity="0.08" />
+                      <stop offset="100%" stop-color="#06070B" stop-opacity="0" />
+                    </radialGradient>
                     <linearGradient id="goldPlate" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#FACC15" />
-                      <stop offset="50%" stop-color="#D4AF37" />
+                      <stop offset="0%" stop-color="#FEF08A" />
+                      <stop offset="45%" stop-color="#D4AF37" />
                       <stop offset="100%" stop-color="#785B0A" />
                     </linearGradient>
                     <linearGradient id="obsidianPlate" x1="0" y1="0" x2="1" y2="1">
                       <stop offset="0%" stop-color="#1E293B" />
                       <stop offset="100%" stop-color="#05070D" />
                     </linearGradient>
+                    <linearGradient id="cyanEnergy" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#22D3EE" />
+                      <stop offset="100%" stop-color="#8B5CF6" />
+                    </linearGradient>
                   </defs>
-                  <circle cx="210" cy="160" r="122" fill="none" stroke="rgba(34,211,238,0.18)" stroke-width="1" stroke-dasharray="6 6" />
-                  <circle cx="210" cy="160" r="92" fill="none" stroke="rgba(212,175,55,0.28)" stroke-width="1.2" />
-                  <polygon points="210,42 308,112 272,226 148,226 112,112" fill="url(#obsidianPlate)" stroke="url(#goldPlate)" stroke-width="2" />
-                  <polygon points="210,74 280,126 254,206 166,206 140,126" fill="rgba(15,23,42,0.85)" stroke="#22D3EE" stroke-width="1.4" />
-                  <polygon points="210,96 252,160 210,224 168,160" fill="url(#goldPlate)" opacity="0.9" />
-                  <line x1="80" y1="265" x2="340" y2="265" stroke="rgba(212,175,55,0.4)" stroke-width="1" />
-                  <circle cx="210" cy="160" r="8" fill="#22D3EE" />
+                  <rect width="460" height="340" rx="16" fill="url(#heroBgGlow)" />
+                  <circle cx="230" cy="166" r="134" fill="none" stroke="rgba(34,211,238,0.18)" stroke-width="1" stroke-dasharray="6 6" />
+                  <circle cx="230" cy="166" r="108" fill="none" stroke="rgba(212,175,55,0.28)" stroke-width="1.2" />
+                  <circle cx="230" cy="166" r="76" fill="none" stroke="rgba(139,92,246,0.22)" stroke-width="1" stroke-dasharray="3 5" />
+                  <polygon points="230,36 336,114 296,242 164,242 124,114" fill="url(#obsidianPlate)" stroke="url(#goldPlate)" stroke-width="2.2" />
+                  <polygon points="230,72 302,126 274,214 186,214 158,126" fill="rgba(10,15,28,0.88)" stroke="url(#cyanEnergy)" stroke-width="1.5" />
+                  <polygon points="230,96 272,162 230,228 188,162" fill="url(#goldPlate)" opacity="0.92" />
+                  <polygon points="230,118 256,162 230,206 204,162" fill="#06070B" stroke="#22D3EE" stroke-width="1.4" />
+                  <circle cx="230" cy="162" r="9" fill="#22D3EE" />
+                  <circle cx="230" cy="162" r="18" fill="none" stroke="#FACC15" stroke-width="1" opacity="0.65" />
+                  <line x1="72" y1="278" x2="388" y2="278" stroke="rgba(212,175,55,0.35)" stroke-width="1" />
+                  <text x="230" y="302" text-anchor="middle" fill="#D4AF37" font-family="Outfit, sans-serif" font-size="11" font-weight="600" letter-spacing="3">NIRIXA STUDIO · 8D CORE</text>
                 </svg>
+                <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>
               </div>
             </div>
           </div>
@@ -441,21 +500,33 @@
               type="button"
               class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-4 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/10 whitespace-nowrap shrink-0"
             >
-              <span>Audio On</span>
+              <svg id="mute-icon-on" class="h-4 w-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+              </svg>
+              <svg id="mute-icon-off" class="hidden h-4 w-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+              </svg>
+              <span id="mute-btn-label">Audio On</span>
             </button>
             <button
               id="game-pause-btn"
               type="button"
               class="hidden items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/20 whitespace-nowrap shrink-0"
             >
-              <span>Pause</span>
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 4H6v16h4V4zm8 0h-4v16h4V4z" />
+              </svg>
+              <span id="pause-btn-label">Pause</span>
             </button>
             <button
               id="game-start-btn"
               type="button"
               class="inline-flex items-center gap-2 rounded-xl bg-[#D4AF37] px-5 py-2.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-[#E7C65B] whitespace-nowrap shrink-0"
             >
-              <span>Start Game</span>
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3l14 9-14 9V3z" />
+              </svg>
+              <span id="start-btn-label">Start Game</span>
             </button>
           </div>
         </div>
@@ -467,7 +538,15 @@
               <div><span class="text-slate-400">Best </span><span id="hud-best" class="font-mono-tabular text-base font-bold text-cyan-400">0</span></div>
               <div><span class="text-slate-400">Wave </span><span id="hud-wave" class="font-mono-tabular text-base font-bold text-white">1</span></div>
             </div>
-            <div>
+            <div class="flex items-center gap-2.5">
+              <svg class="h-4 w-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <div id="hud-shield-bars" class="flex items-center gap-1" aria-hidden="true">
+                <span class="h-2.5 w-5 rounded-sm bg-cyan-400"></span>
+                <span class="h-2.5 w-5 rounded-sm bg-cyan-400"></span>
+                <span class="h-2.5 w-5 rounded-sm bg-cyan-400"></span>
+              </div>
               <span id="hud-shields" class="font-mono-tabular font-semibold text-slate-200">Shields: 3/3 · STABLE</span>
             </div>
           </div>
@@ -486,7 +565,10 @@
                 type="button"
                 class="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#D4AF37] px-6 py-3 text-sm font-bold text-slate-950 transition-transform duration-150 hover:scale-[1.02] hover:bg-[#E7C65B]"
               >
-                Start Game
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 3l14 9-14 9V3z" />
+                </svg>
+                <span>Start Game</span>
               </button>
             </div>
 
@@ -498,7 +580,10 @@
                 type="button"
                 class="mt-5 inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-6 py-2.5 text-sm font-bold text-slate-950 transition-colors hover:bg-cyan-300"
               >
-                Resume
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 3l14 9-14 9V3z" />
+                </svg>
+                <span>Resume</span>
               </button>
             </div>
 
@@ -516,7 +601,10 @@
                 type="button"
                 class="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#D4AF37] px-6 py-3 text-sm font-bold text-slate-950 transition-transform duration-150 hover:scale-[1.02] hover:bg-[#E7C65B]"
               >
-                Play Again
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8m0-5v5h5" />
+                </svg>
+                <span>Play Again</span>
               </button>
             </div>
           </div>
@@ -552,6 +640,10 @@
               <div>
                 <div class="flex items-center justify-between gap-4">
                   <span class="text-xs font-semibold text-[#EAB308]">01. Native Mobile Craft</span>
+                  <svg class="h-5 w-5 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                    <path d="M12 18h.01" />
+                  </svg>
                 </div>
                 <h3 class="mt-4 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
                   Precision Android Architecture &amp; Smooth 60fps Rendering
@@ -583,7 +675,14 @@
               <div class="tilt-sheen"></div>
               <div class="tilt-rim"></div>
               <div>
-                <span class="text-xs font-semibold text-cyan-400">02. Generative AI Engine</span>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="text-xs font-semibold text-cyan-400">02. Generative AI Engine</span>
+                  <svg class="h-5 w-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect width="16" height="16" x="4" y="4" rx="2" />
+                    <rect width="6" height="6" x="9" y="9" rx="1" />
+                    <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" />
+                  </svg>
+                </div>
                 <h3 class="mt-4 font-display text-2xl font-bold tracking-tight text-white">
                   Intelligent Workflows &amp; Vision Pipelines
                 </h3>
@@ -604,7 +703,12 @@
               <div class="tilt-sheen"></div>
               <div class="tilt-rim"></div>
               <div class="max-w-2xl">
-                <span class="text-xs font-semibold text-violet-400">03. Game Mechanics &amp; Polish</span>
+                <div class="flex items-center gap-3">
+                  <svg class="h-5 w-5 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 12h4m-2-2v4m7-3h.01M17 13h.01M4 8a4 4 0 014-4h8a4 4 0 014 4v6a4 4 0 01-4 4h-1.5l-2.5-2h-2l-2.5 2H8a4 4 0 01-4-4V8z" />
+                  </svg>
+                  <span class="text-xs font-semibold text-violet-400">03. Game Mechanics &amp; Polish</span>
+                </div>
                 <h3 class="mt-3 font-display text-2xl font-bold tracking-tight text-white">
                   Low-Latency Controls, Custom Animations, Audio &amp; Physics
                 </h3>
@@ -631,6 +735,44 @@
           </div>
         </div>
       </section>
+
+      <!-- Glassmorphic Divider -->
+      <div aria-hidden="true" class="relative z-10 mx-auto max-w-7xl px-6 py-2 sm:px-10">
+        <div class="relative h-3 overflow-hidden rounded-full border border-white/[0.08] bg-white/[0.02] backdrop-blur-md">
+          <div class="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[#D4AF37]/45 to-transparent"></div>
+          <div class="animate-divider-sweep absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-cyan-400/35 to-[#D4AF37]/45 blur-[2px]"></div>
+        </div>
+      </div>
+
+      <!-- Section 5: Client Testimonials & Player Feedback Marquee -->
+      <section id="feedback" aria-label="Client testimonials and player feedback" class="relative z-10 overflow-hidden py-24">
+        <div class="mx-auto max-w-7xl px-6 sm:px-10">
+          <div class="fade-in-up flex flex-col justify-between gap-6 lg:flex-row lg:items-end" data-reveal>
+            <div class="max-w-2xl space-y-3">
+              <p class="text-sm font-medium text-[#EAB308]">04. Client Praise &amp; Player Reviews</p>
+              <h2 class="font-display text-3xl font-bold tracking-tight text-white text-balance sm:text-4xl">
+                Trusted by Players &amp; Product Partners
+              </h2>
+              <p class="text-base leading-relaxed text-slate-300">
+                Real-world impressions from Google Play players, daily Android utility users, and
+                collaborators across shipped launches.
+              </p>
+            </div>
+            <p class="text-xs font-medium text-slate-400">
+              Hover any card to pause stream · 5.0★ craftsmanship focus
+            </p>
+          </div>
+        </div>
+
+        <div class="marquee-fade-mask mt-12 space-y-6">
+          <div class="marquee-row overflow-hidden">
+            <div id="marquee-row-1" class="marquee-track-left gap-6 pr-6"></div>
+          </div>
+          <div class="marquee-row overflow-hidden">
+            <div id="marquee-row-2" class="marquee-track-right gap-6 pr-6"></div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Glassmorphic Divider -->
@@ -641,13 +783,13 @@
       </div>
     </div>
 
-    <!-- Section 5: Collaborate & Connect Footer -->
+    <!-- Section 6: Collaborate & Connect Footer -->
     <footer id="connect" class="relative z-10 border-t border-white/10 bg-[#05060A]/90 backdrop-blur-xl">
       <div class="mx-auto max-w-7xl px-6 py-24 sm:px-10">
         <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div class="space-y-8 lg:col-span-5">
             <div class="fade-in-up space-y-4" data-reveal>
-              <p class="text-sm font-medium text-[#EAB308]">04. Collaborate &amp; Connect</p>
+              <p class="text-sm font-medium text-[#EAB308]">05. Collaborate &amp; Connect</p>
               <h2 class="font-display text-3xl font-bold tracking-tight text-white text-balance sm:text-4xl">
                 Got an App Idea or Collaboration in Mind? Let&apos;s Build Something Extraordinary.
               </h2>
@@ -660,6 +802,10 @@
             <div class="space-y-4 border-t border-white/10 pt-6">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <a href="mailto:nirixasathavara2498@gmail.com" class="inline-flex items-center gap-3 text-sm font-medium text-slate-200 transition-colors hover:text-[#D4AF37]">
+                  <svg class="h-4 w-4 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
                   <span>nirixasathavara2498@gmail.com</span>
                 </a>
                 <button
@@ -667,26 +813,54 @@
                   type="button"
                   class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1 text-xs font-medium text-slate-300 transition-colors hover:bg-white/10"
                 >
-                  Copy
+                  <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                  </svg>
+                  <span id="copy-email-label">Copy</span>
                 </button>
               </div>
               <a
                 href="https://wa.me/917572918939"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="block text-sm font-medium text-slate-200 transition-colors hover:text-cyan-400"
+                class="flex items-center gap-3 text-sm font-medium text-slate-200 transition-colors hover:text-cyan-400"
               >
-                +91 7572918939 (WhatsApp)
+                <svg class="h-4 w-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                </svg>
+                <span>+91 7572918939 (WhatsApp)</span>
               </a>
-              <p class="text-sm font-medium text-slate-400">Ahmedabad, India</p>
+              <div class="flex items-center gap-3 text-sm font-medium text-slate-400">
+                <svg class="h-4 w-4 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Ahmedabad, India</span>
+              </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="https://github.com/nirixa2498" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:-translate-y-0.5 hover:border-cyan-400/60">GitHub</a>
-              <a href="https://play.google.com/store/apps/developer?id=Nirixa+Sathavara" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:-translate-y-0.5 hover:border-[#D4AF37]/60">Google Play Store</a>
-              <a href="https://devpost.com/software/devpulse-ai-hxtz78" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:-translate-y-0.5 hover:border-violet-400/60">Devpost</a>
-              <a href="https://wa.me/917572918939" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:-translate-y-0.5 hover:border-emerald-400/60">WhatsApp</a>
-              <a href="mailto:nirixasathavara2498@gmail.com" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:-translate-y-0.5 hover:border-[#D4AF37]/60">Email</a>
+              <a href="https://github.com/nirixa2498" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:-translate-y-0.5 hover:border-cyan-400/60 whitespace-nowrap shrink-0">
+                <span>GitHub</span>
+                <svg class="h-3.5 w-3.5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" /></svg>
+              </a>
+              <a href="https://play.google.com/store/apps/developer?id=Nirixa+Sathavara" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:-translate-y-0.5 hover:border-[#D4AF37]/60 whitespace-nowrap shrink-0">
+                <span>Google Play Store</span>
+                <svg class="h-3.5 w-3.5 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" /></svg>
+              </a>
+              <a href="https://devpost.com/software/devpulse-ai-hxtz78" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:-translate-y-0.5 hover:border-violet-400/60 whitespace-nowrap shrink-0">
+                <span>Devpost</span>
+                <svg class="h-3.5 w-3.5 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" /></svg>
+              </a>
+              <a href="https://wa.me/917572918939" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:-translate-y-0.5 hover:border-emerald-400/60 whitespace-nowrap shrink-0">
+                <span>WhatsApp</span>
+                <svg class="h-3.5 w-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" /></svg>
+              </a>
+              <a href="mailto:nirixasathavara2498@gmail.com" class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:-translate-y-0.5 hover:border-[#D4AF37]/60 whitespace-nowrap shrink-0">
+                <span>Email</span>
+                <svg class="h-3.5 w-3.5 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+              </a>
             </div>
           </div>
 
@@ -712,14 +886,23 @@
                 <p id="contact-error" role="alert" class="hidden text-xs font-medium text-red-400"></p>
                 <div class="flex items-center justify-between gap-4 pt-1">
                   <p class="text-xs text-slate-400">Direct dispatch to Ahmedabad Studio</p>
-                  <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#D4AF37] px-6 py-3 text-sm font-semibold text-slate-950 transition-all hover:bg-[#E7C65B]">
-                    Send Message
+                  <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#D4AF37] px-6 py-3 text-sm font-semibold text-slate-950 transition-all hover:bg-[#E7C65B] whitespace-nowrap shrink-0">
+                    <span>Send Message</span>
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                    </svg>
                   </button>
                 </div>
               </form>
 
               <div id="contact-success" class="hidden flex-col items-center justify-center py-12 text-center">
-                <h3 class="font-display text-2xl font-bold text-white">Transmission Received</h3>
+                <div class="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-500">
+                  <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4" />
+                  </svg>
+                </div>
+                <h3 class="mt-4 font-display text-2xl font-bold text-white">Transmission Received</h3>
                 <p id="contact-success-text" class="mt-2 max-w-md text-sm leading-relaxed text-slate-300"></p>
                 <button id="contact-reset-btn" type="button" class="mt-6 rounded-xl border border-white/15 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/10">
                   Send Another Message
@@ -742,26 +925,57 @@
     </footer>
 
     <!-- Interactive Creation Details Modal -->
-    <div id="vault-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-950/75 p-4 backdrop-blur-md">
+    <div id="vault-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-950/75 p-4 backdrop-blur-md">
       <div id="vault-modal-panel" class="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/15 bg-[#0D101B] p-6 text-slate-100 shadow-2xl sm:p-8">
         <div class="flex items-start justify-between gap-4">
-          <div>
+          <div class="space-y-1.5">
             <p id="modal-meta" class="text-xs font-medium text-[#EAB308]"></p>
-            <h3 id="modal-title" class="mt-1 font-display text-2xl font-bold text-white sm:text-3xl"></h3>
+            <h3 id="modal-title" class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl"></h3>
           </div>
-          <button id="modal-close-btn" type="button" aria-label="Close creation details" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-200 hover:bg-white/15">
-            ✕
+          <button id="modal-close-btn" type="button" aria-label="Close creation details" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-200 transition-colors hover:bg-white/15">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12" />
+            </svg>
           </button>
         </div>
-        <p id="modal-description" class="mt-5 text-base leading-relaxed text-slate-300"></p>
-        <ul id="modal-highlights" class="mt-5 space-y-2 border-t border-white/10 pt-5 text-sm text-slate-300"></ul>
-        <div id="modal-actions" class="mt-7 flex flex-wrap justify-end gap-3 border-t border-white/10 pt-5"></div>
+
+        <div id="modal-visual" class="mt-6 overflow-hidden rounded-xl border border-white/10 bg-slate-900"></div>
+        <p id="modal-description" class="mt-6 text-base leading-relaxed text-slate-300"></p>
+        <div id="modal-subgames" class="mt-6 hidden"></div>
+
+        <div class="mt-6 grid gap-6 border-t border-white/10 pt-6 sm:grid-cols-2">
+          <div>
+            <h4 class="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
+              <svg class="h-4 w-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8L20 10.5l-5.2 3.4L16.5 20 12 16.5 7.5 20l1.7-6.1L4 10.5l6.1-1.7L12 3z" />
+              </svg>
+              <span>Core Experience</span>
+            </h4>
+            <ul id="modal-highlights" class="space-y-2 text-sm text-slate-300"></ul>
+          </div>
+          <div>
+            <h4 class="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
+              <svg class="h-4 w-4 text-[#EAB308]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m12 2 10 5-10 5-10-5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+              <span>Built With</span>
+            </h4>
+            <p id="modal-stack" class="text-sm leading-relaxed text-slate-300"></p>
+          </div>
+        </div>
+
+        <div id="modal-actions" class="mt-8 flex flex-wrap items-center justify-end gap-3 border-t border-white/10 pt-5"></div>
       </div>
     </div>
 
     <script>
       (function () {
         'use strict';
+
+        var ICON_EXTERNAL = '<svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>';
+        var ICON_INFO = '<svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-4m0-4h.01"/></svg>';
+        var ICON_GAMEPAD = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12h4m-2-2v4m7-3h.01M17 13h.01M4 8a4 4 0 014-4h8a4 4 0 014 4v6a4 4 0 01-4 4h-1.5l-2.5-2h-2l-2.5 2H8a4 4 0 01-4-4V8z"/></svg>';
+        var ICON_ARROW_UP_RIGHT = '<svg class="h-3.5 w-3.5 text-slate-400 transition-transform group-hover/sub:translate-x-0.5 group-hover/sub:-translate-y-0.5 group-hover/sub:text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/></svg>';
 
         // 1. Scroll Progress Bar
         var progressBar = document.getElementById('scroll-progress');
@@ -821,12 +1035,10 @@
         });
 
         // 3. IntersectionObserver Fade-In-Up
-        var revealNodes = document.querySelectorAll('[data-reveal]');
         var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reducedMotion || typeof IntersectionObserver === 'undefined') {
-          revealNodes.forEach(function (el) { el.classList.add('fade-in-up-visible'); });
-        } else {
-          var revealObserver = new IntersectionObserver(function (entries) {
+        var revealObserver = null;
+        if (!reducedMotion && typeof IntersectionObserver !== 'undefined') {
+          revealObserver = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
               if (entry.isIntersecting) {
                 entry.target.classList.add('fade-in-up-visible');
@@ -834,8 +1046,19 @@
               }
             });
           }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
-          revealNodes.forEach(function (el) { revealObserver.observe(el); });
         }
+
+        function observeReveals() {
+          document.querySelectorAll('[data-reveal]').forEach(function (el) {
+            if (el.classList.contains('fade-in-up-visible')) return;
+            if (!revealObserver) {
+              el.classList.add('fade-in-up-visible');
+            } else {
+              revealObserver.observe(el);
+            }
+          });
+        }
+        observeReveals();
 
         // 4. 3D Tilt Cards Handler
         function bindTiltCards() {
@@ -919,28 +1142,42 @@
             window.addEventListener('mouseleave', function () { mouse.active = false; });
 
             var drawStars = function () {
+              if (!Number.isFinite(sw) || !Number.isFinite(sh) || sw <= 0 || sh <= 0) {
+                if (!reducedMotion) window.requestAnimationFrame(drawStars);
+                return;
+              }
               sTime += 0.014;
               sCtx.clearRect(0, 0, sw, sh);
+              if (!Number.isFinite(mouse.x)) mouse.x = sw / 2;
+              if (!Number.isFinite(mouse.y)) mouse.y = sh / 2;
+              if (!Number.isFinite(mouse.tx)) mouse.tx = sw / 2;
+              if (!Number.isFinite(mouse.ty)) mouse.ty = sh / 2;
               mouse.x += (mouse.tx - mouse.x) * 0.055;
               mouse.y += (mouse.ty - mouse.y) * 0.055;
               var ox = (mouse.x - sw / 2) / sw;
               var oy = (mouse.y - sh / 2) / sh;
 
+              var gr = Math.max(1, sw * 0.34);
               var gx = sw * 0.22 - ox * 65 + Math.sin(sTime * 0.5) * 26;
               var gy = sh * 0.24 - oy * 55 + Math.cos(sTime * 0.4) * 20;
-              var gg = sCtx.createRadialGradient(gx, gy, 0, gx, gy, sw * 0.34);
-              gg.addColorStop(0, 'rgba(164, 129, 17, 0.10)');
-              gg.addColorStop(1, 'rgba(164, 129, 17, 0)');
-              sCtx.fillStyle = gg;
-              sCtx.fillRect(0, 0, sw, sh);
+              if (Number.isFinite(gx) && Number.isFinite(gy) && Number.isFinite(gr)) {
+                var gg = sCtx.createRadialGradient(gx, gy, 0, gx, gy, gr);
+                gg.addColorStop(0, 'rgba(164, 129, 17, 0.10)');
+                gg.addColorStop(1, 'rgba(164, 129, 17, 0)');
+                sCtx.fillStyle = gg;
+                sCtx.fillRect(0, 0, sw, sh);
+              }
 
+              var cr = Math.max(1, sw * 0.36);
               var cx = sw * 0.78 - ox * 85 + Math.cos(sTime * 0.45) * 30;
               var cy = sh * 0.65 - oy * 65 + Math.sin(sTime * 0.35) * 22;
-              var cg = sCtx.createRadialGradient(cx, cy, 0, cx, cy, sw * 0.36);
-              cg.addColorStop(0, 'rgba(34, 211, 238, 0.075)');
-              cg.addColorStop(1, 'rgba(34, 211, 238, 0)');
-              sCtx.fillStyle = cg;
-              sCtx.fillRect(0, 0, sw, sh);
+              if (Number.isFinite(cx) && Number.isFinite(cy) && Number.isFinite(cr)) {
+                var cg = sCtx.createRadialGradient(cx, cy, 0, cx, cy, cr);
+                cg.addColorStop(0, 'rgba(34, 211, 238, 0.075)');
+                cg.addColorStop(1, 'rgba(34, 211, 238, 0)');
+                sCtx.fillStyle = cg;
+                sCtx.fillRect(0, 0, sw, sh);
+              }
 
               for (var i = 0; i < stars.length; i++) {
                 var s = stars[i];
@@ -1019,16 +1256,18 @@
             category: 'Devotional & Lifestyle',
             meta: 'Flagship App · 5,000+ Downloads',
             tagline: 'Digital sanctuary featuring Hanuman Chalisa, Aarti, Bhajans, 108-bead digital Jaap Mala, Virtual Temple, and daily spiritual alerts.',
-            description: 'Designed as a serene, tactile spiritual companion on Android, Mahabali Panchmukhi Hanuman combines synchronized audio recitations, a haptic 108-bead Jaap Mala counter, an interactive Virtual Temple experience, and scheduled daily prayer reminders.',
+            description: 'Designed as a serene, tactile spiritual companion on Android, Mahabali Panchmukhi Hanuman combines synchronized audio recitations, a haptic 108-bead Jaap Mala counter, an interactive Virtual Temple experience, and scheduled daily prayer reminders with offline-ready playback.',
             glow: 'rgba(164, 129, 17, 0.22)',
+            hoverBorder: 'hover:border-[#D4AF37]/60',
+            stack: ['Kotlin', 'Android SDK', 'Media3 Audio', 'Material UI', 'Local Notifications'],
             highlights: [
-              'Interactive 108-bead digital Jaap Mala with tactile cycle tracking',
-              'Hanuman Chalisa, Aarti, and Bhajan library with offline playback',
-              'Virtual Temple mode with ceremonial diya lighting',
-              'Daily spiritual alerts and festival reminders'
+              'Interactive 108-bead digital Jaap Mala with tactile feedback and cycle tracking',
+              'Curated Hanuman Chalisa, Aarti, and Bhajan library with offline playback',
+              'Virtual Temple mode with ceremonial diya lighting and devotional ambience',
+              'Daily spiritual alerts and festival reminders tailored for morning rituals'
             ],
             actions: [{ label: 'Get on Google Play', url: 'https://play.google.com/store/apps/details?id=nirixa.crystal.sathavara', primary: true }],
-            svg: '<svg viewBox="0 0 320 200" class="h-full w-full"><rect width="320" height="200" fill="#0B0E18"/><circle cx="160" cy="100" r="68" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.5"/><circle cx="160" cy="100" r="46" fill="none" stroke="#FACC15" stroke-width="1.2" stroke-dasharray="4 4"/><polygon points="160,44 196,120 124,120" fill="#A48111" opacity="0.85"/><circle cx="160" cy="142" r="14" fill="#FACC15" opacity="0.9"/></svg>'
+            svg: '<svg viewBox="0 0 400 280" class="h-full w-full"><defs><radialGradient id="gMaha" cx="50%" cy="48%" r="55%"><stop offset="0%" stop-color="#D4AF37" stop-opacity="0.32"/><stop offset="100%" stop-color="#070910" stop-opacity="1"/></radialGradient></defs><rect width="400" height="280" fill="url(#gMaha)"/><circle cx="200" cy="140" r="98" fill="none" stroke="rgba(212,175,55,0.35)" stroke-width="1.2"/><circle cx="200" cy="140" r="72" fill="none" stroke="#FACC15" stroke-width="1.5" stroke-dasharray="5 6" opacity="0.7"/><polygon points="200,56 266,174 134,174" fill="rgba(164,129,17,0.22)" stroke="#D4AF37" stroke-width="2"/><polygon points="200,204 266,86 134,86" fill="none" stroke="#FACC15" stroke-width="1.2" opacity="0.65"/><circle cx="200" cy="140" r="18" fill="#D4AF37" opacity="0.9"/><circle cx="200" cy="212" r="8" fill="#FDE047"/></svg>'
           },
           {
             id: 'devpulse',
@@ -1036,19 +1275,21 @@
             category: 'AI & Productivity',
             meta: 'Featured AI Innovation · Amazon Developer Hackathon',
             tagline: 'Autonomous self-healing AI developer companion that diagnoses terminal errors and generates patches.',
-            description: 'Built for the Amazon Developer Hackathon (Build, Ship, Shape), DevPulse AI monitors terminal output, diagnoses stack traces and runtime failures, and synthesizes ready-to-apply code patches.',
+            description: 'Built for the Amazon Developer Hackathon (Build, Ship, Shape), DevPulse AI acts as an autonomous self-healing developer companion that monitors terminal output, diagnoses stack traces and runtime failures, and synthesizes ready-to-apply code patches.',
             glow: 'rgba(34, 211, 238, 0.18)',
+            hoverBorder: 'hover:border-cyan-400/50',
+            stack: ['Generative AI', 'Gemini', 'Kotlin', 'Autonomous Diagnostics', 'Smart Automation'],
             highlights: [
               'Autonomous terminal error diagnosis and root-cause analysis',
-              'Automated patch generation for runtime exceptions',
-              'Built for rapid Build, Ship, Shape cycles',
-              'Live video walkthrough on Devpost & open source on GitHub'
+              'Automated patch generation for broken builds and runtime exceptions',
+              'Low-friction developer workflow built for rapid Build, Ship, Shape cycles',
+              'Showcased with live video walkthrough on Devpost and open source on GitHub'
             ],
             actions: [
               { label: 'Watch Demo', url: 'https://devpost.com/software/devpulse-ai-hxtz78', primary: true },
               { label: 'GitHub Repo', url: 'https://github.com/nirixa2498/devpulse-ai', primary: false }
             ],
-            svg: '<svg viewBox="0 0 320 200" class="h-full w-full"><rect width="320" height="200" fill="#080D1A"/><polygon points="160,36 226,142 94,142" fill="#0F172A" stroke="#22D3EE" stroke-width="2"/><line x1="40" y1="90" x2="148" y2="90" stroke="#22D3EE" stroke-width="2"/><line x1="172" y1="90" x2="280" y2="70" stroke="#8B5CF6" stroke-width="2"/><line x1="172" y1="104" x2="280" y2="128" stroke="#22D3EE" stroke-width="2"/></svg>'
+            svg: '<svg viewBox="0 0 400 280" class="h-full w-full"><defs><radialGradient id="gDev" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#22D3EE" stop-opacity="0.26"/><stop offset="100%" stop-color="#060913" stop-opacity="1"/></radialGradient></defs><rect width="400" height="280" fill="url(#gDev)"/><path d="M40 140 H140 L165 90 L195 190 L225 110 L245 140 H360" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linejoin="round"/><polygon points="200,48 286,192 114,192" fill="rgba(15,23,42,0.75)" stroke="#8B5CF6" stroke-width="1.6"/><circle cx="200" cy="140" r="10" fill="#22D3EE"/><rect x="62" y="218" width="276" height="24" rx="6" fill="rgba(15,23,42,0.85)" stroke="rgba(34,211,238,0.35)"/><text x="200" y="234" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono, monospace" font-size="10">PATCH SYNTHESIZED · 0 ERRORS</text></svg>'
           },
           {
             id: 'pdf-studio',
@@ -1056,16 +1297,18 @@
             category: 'AI & Productivity',
             meta: 'AI Utility · Offline-First Studio',
             tagline: 'Offline-first document studio powered by AI PDF Summarizer, AI Background Remover, smart camera scanner, and vector e-signatures.',
-            description: 'A pocket-sized document powerhouse engineered for speed and privacy. Scan paperwork with perspective correction, strip backgrounds with AI segmentation, summarize PDFs, and sign with vector ink.',
+            description: 'A pocket-sized document powerhouse engineered for speed and privacy. Scan physical paperwork with automatic edge perspective correction, strip messy backgrounds with AI segmentation, generate crisp executive PDF summaries, and sign contracts with razor-sharp vector ink.',
             glow: 'rgba(139, 92, 246, 0.20)',
+            hoverBorder: 'hover:border-violet-400/50',
+            stack: ['Kotlin', 'Vertex AI', 'ML Kit Vision', 'Vector Canvas', 'Android SDK'],
             highlights: [
-              'AI PDF Summarizer extracting executive action items',
-              'On-device AI Background Remover for clean cutouts',
-              'Multi-page smart camera scanner with auto-crop',
-              'Crisp vector e-signatures ready for export'
+              'AI PDF Summarizer extracting key action items from lengthy documents',
+              'On-device AI Background Remover for clean ID and document cutouts',
+              'Multi-page smart camera scanner with auto-crop and contrast enhancement',
+              'Smooth pressure-inspired vector e-signatures ready for instant export'
             ],
             actions: [{ label: 'Get on Google Play', url: 'https://play.google.com/store/apps/details?id=pdf.docucraft.sign.pro', primary: true }],
-            svg: '<svg viewBox="0 0 320 200" class="h-full w-full"><rect width="320" height="200" fill="#0B0D14"/><rect x="85" y="42" width="110" height="128" rx="8" fill="#141A29" stroke="rgba(255,255,255,0.2)"/><rect x="125" y="30" width="110" height="128" rx="8" fill="#1A2236" stroke="#22D3EE" stroke-width="1.5"/><path d="M90 120 Q160 72 230 105" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/></svg>'
+            svg: '<svg viewBox="0 0 400 280" class="h-full w-full"><defs><radialGradient id="gPdf" cx="50%" cy="48%" r="55%"><stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.28"/><stop offset="100%" stop-color="#070911" stop-opacity="1"/></radialGradient></defs><rect width="400" height="280" fill="url(#gPdf)"/><rect x="108" y="48" width="136" height="176" rx="12" fill="#111827" stroke="rgba(255,255,255,0.2)"/><rect x="152" y="34" width="136" height="176" rx="12" fill="#161E31" stroke="#22D3EE" stroke-width="1.8"/><line x1="176" y1="68" x2="262" y2="68" stroke="rgba(255,255,255,0.45)" stroke-width="3" stroke-linecap="round"/><line x1="176" y1="90" x2="246" y2="90" stroke="rgba(255,255,255,0.28)" stroke-width="3" stroke-linecap="round"/><line x1="176" y1="112" x2="254" y2="112" stroke="rgba(255,255,255,0.28)" stroke-width="3" stroke-linecap="round"/><path d="M126 172 Q196 122 272 158" fill="none" stroke="#D4AF37" stroke-width="3.5" stroke-linecap="round"/><circle cx="272" cy="158" r="5" fill="#FACC15"/></svg>'
           },
           {
             id: 'tank-warfare',
@@ -1073,16 +1316,18 @@
             category: 'Action & Arcade Games',
             meta: 'Action Strategy · Real-Time Combat',
             tagline: 'Real-time tactical combat game featuring ground tank warfare and aerial dogfights with low-latency touch controls.',
-            description: 'Command armored ground divisions and supersonic air squadrons across shifting battlefields. Engineered for zero-lag 60fps mobile combat with precision steering and projectile physics.',
+            description: 'Command armored ground divisions and supersonic air squadrons across shifting tactical battlefields. Engineered for zero-lag 60fps mobile combat with dual-thumb precision steering, projectile physics, and escalating wave encounters.',
             glow: 'rgba(164, 129, 17, 0.22)',
+            hoverBorder: 'hover:border-[#D4AF37]/60',
+            stack: ['Java / Kotlin', 'Custom 2D Physics', '60fps Game Loop', 'Spatial Audio'],
             highlights: [
-              'Ground tank warfare paired with aerial dogfights',
-              'Low-latency touch controls for arcade reaction times',
-              'Custom explosion particles and ballistic trajectories',
-              'Optimized 60fps rendering across Android devices'
+              'Seamless ground tank maneuvers paired with high-speed aerial dogfights',
+              'Low-latency touch controls tuned for rapid arcade reaction times',
+              'Custom explosion particles, dynamic ballistic trajectories, and impact audio',
+              'Optimized 60fps rendering across a wide range of Android handsets'
             ],
             actions: [{ label: 'Play on Google Play', url: 'https://play.google.com/store/apps/details?id=nirixa.plane.sathavara&pcampaignid=web_share', primary: true }],
-            svg: '<svg viewBox="0 0 320 200" class="h-full w-full"><rect width="320" height="200" fill="#070A12"/><line x1="20" y1="150" x2="300" y2="150" stroke="#A48111" stroke-width="1.5"/><rect x="70" y="124" width="66" height="22" rx="4" fill="#1E293B" stroke="#D4AF37" stroke-width="1.5"/><line x1="126" y1="130" x2="174" y2="116" stroke="#D4AF37" stroke-width="3"/><polygon points="220,52 260,72 204,76" fill="#0F172A" stroke="#22D3EE" stroke-width="1.8"/></svg>'
+            svg: '<svg viewBox="0 0 400 280" class="h-full w-full"><defs><radialGradient id="gTank" cx="50%" cy="55%" r="58%"><stop offset="0%" stop-color="#A48111" stop-opacity="0.28"/><stop offset="100%" stop-color="#060810" stop-opacity="1"/></radialGradient></defs><rect width="400" height="280" fill="url(#gTank)"/><line x1="24" y1="212" x2="376" y2="212" stroke="#D4AF37" stroke-width="1.6" opacity="0.7"/><rect x="76" y="176" width="96" height="28" rx="8" fill="#1E293B" stroke="#D4AF37" stroke-width="1.8"/><rect x="96" y="156" width="52" height="22" rx="5" fill="#0F172A" stroke="#FACC15" stroke-width="1.4"/><line x1="148" y1="165" x2="214" y2="144" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/><polygon points="274,64 334,94 252,102" fill="#0F172A" stroke="#22D3EE" stroke-width="2"/><line x1="214" y1="144" x2="270" y2="120" stroke="#FACC15" stroke-width="1.6" stroke-dasharray="5 5"/></svg>'
           },
           {
             id: 'shiva-rock',
@@ -1090,16 +1335,18 @@
             category: 'Action & Arcade Games',
             meta: 'Strategy Arena · Multi-Tier AI',
             tagline: 'Stylized 1v1 board battle featuring custom animated themes and multi-tier smart AI opponents.',
-            description: 'A sleek reinvention of classic tactical grid combat. Challenge friends locally or face calibrated AI tiers wrapped in animated stone-and-neon arena skins.',
+            description: 'A sleek reinvention of classic tactical grid combat. Challenge friends locally or test your foresight against calibrated AI tiers—from casual warm-up bots to unbeaten minimax strategists—wrapped in animated stone-and-neon arena skins.',
             glow: 'rgba(34, 211, 238, 0.18)',
+            hoverBorder: 'hover:border-cyan-400/50',
+            stack: ['Kotlin', 'Minimax AI Engine', 'Custom Animations', 'Material UI'],
             highlights: [
-              'Multi-tier smart AI from Beginner to Grandmaster',
-              'Local 1v1 pass-and-play duel mode',
-              'Custom animated board themes and win-line effects',
-              'Crisp synthesized sound cues'
+              'Multi-tier smart AI opponents scaling from Beginner to Grandmaster',
+              'Local 1v1 pass-and-play duel mode with instant round rematches',
+              'Custom animated board themes with fluid win-line strike effects',
+              'Crisp synthesized sound cues and tactile move animations'
             ],
             actions: [{ label: 'Play on Google Play', url: 'https://play.google.com/store/apps/details?id=nirixa.shiva_rock.sathavara', primary: true }],
-            svg: '<svg viewBox="0 0 320 200" class="h-full w-full"><rect width="320" height="200" fill="#0A0E17"/><line x1="135" y1="36" x2="135" y2="164" stroke="#D4AF37" stroke-width="1.5"/><line x1="185" y1="36" x2="185" y2="164" stroke="#D4AF37" stroke-width="1.5"/><line x1="95" y1="78" x2="225" y2="78" stroke="#D4AF37" stroke-width="1.5"/><line x1="95" y1="122" x2="225" y2="122" stroke="#D4AF37" stroke-width="1.5"/><circle cx="160" cy="100" r="14" fill="none" stroke="#22D3EE" stroke-width="2.5"/><path d="M104 46 L124 66 M124 46 L104 66" stroke="#FACC15" stroke-width="2.5"/></svg>'
+            svg: '<svg viewBox="0 0 400 280" class="h-full w-full"><defs><radialGradient id="gTic" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#22D3EE" stop-opacity="0.24"/><stop offset="100%" stop-color="#070911" stop-opacity="1"/></radialGradient></defs><rect width="400" height="280" fill="url(#gTic)"/><line x1="166" y1="52" x2="166" y2="228" stroke="#D4AF37" stroke-width="2" opacity="0.75"/><line x1="234" y1="52" x2="234" y2="228" stroke="#D4AF37" stroke-width="2" opacity="0.75"/><line x1="108" y1="110" x2="292" y2="110" stroke="#D4AF37" stroke-width="2" opacity="0.75"/><line x1="108" y1="170" x2="292" y2="170" stroke="#D4AF37" stroke-width="2" opacity="0.75"/><circle cx="200" cy="140" r="18" fill="none" stroke="#22D3EE" stroke-width="3"/><path d="M122 66 L150 94 M150 66 L122 94" stroke="#FACC15" stroke-width="3" stroke-linecap="round"/><path d="M250 186 L278 214 M278 186 L250 214" stroke="#FACC15" stroke-width="3" stroke-linecap="round"/><line x1="116" y1="60" x2="284" y2="220" stroke="#22D3EE" stroke-width="2" stroke-dasharray="4 4" opacity="0.7"/></svg>'
           }
         ];
 
@@ -1108,12 +1355,13 @@
           category: 'Action & Arcade Games',
           meta: 'Google Play Arcade Hits · 4 Live Titles',
           tagline: 'Showcase banner featuring Road Cross: Chicken Traffic Run, Space Meteor Shoot, Rainbow Ball Sort, and Dino Speed Rush.',
-          description: 'Four distinct arcade experiences crafted around tight feedback loops, snappy one-hand controls, and vibrant visual clarity.',
+          description: 'Four distinct arcade experiences crafted around tight feedback loops, snappy one-hand or dual-tap controls, and vibrant visual clarity—ranging from endless traffic dashes and deep-space meteor blasts to relaxing chromatic sorting puzzles.',
+          stack: ['Android SDK', 'Kotlin / Java', '60fps Canvas', 'Physics & Audio'],
           highlights: [
-            'Road Cross: Chicken Traffic Run — Precision lane-hopping through traffic grids',
-            'Space Meteor Shoot — Rapid-fire orbital defense against asteroid swarms',
-            'Rainbow Ball Sort — Logic puzzle with smooth chromatic physics',
-            'Dino Speed Rush — High-velocity endless runner with escalating tempo'
+            'Road Cross: Chicken Traffic Run — Precision lane-hopping through high-speed grids',
+            'Space Meteor Shoot — Rapid-fire orbital defense against incoming asteroid waves',
+            'Rainbow Ball Sort — Satisfying logic puzzle with smooth color physics',
+            'Dino Speed Rush — High-velocity endless runner with escalating obstacle tempo'
           ],
           actions: [{ label: 'Explore All Arcade Games', url: 'https://play.google.com/store/apps/developer?id=Nirixa+Sathavara', primary: true }],
           subGames: [
@@ -1132,23 +1380,61 @@
         var modalEl = document.getElementById('vault-modal');
         var modalTitle = document.getElementById('modal-title');
         var modalMeta = document.getElementById('modal-meta');
+        var modalVisual = document.getElementById('modal-visual');
         var modalDesc = document.getElementById('modal-description');
+        var modalSubgames = document.getElementById('modal-subgames');
         var modalHighlights = document.getElementById('modal-highlights');
+        var modalStack = document.getElementById('modal-stack');
         var modalActions = document.getElementById('modal-actions');
         var modalCloseBtn = document.getElementById('modal-close-btn');
 
         function openModal(item) {
           if (!modalEl || !modalTitle || !modalMeta || !modalDesc || !modalHighlights || !modalActions) return;
-          modalMeta.textContent = item.category + ' · ' + item.meta;
+          modalMeta.innerHTML = '<span>' + item.category + '</span> <span aria-hidden="true">·</span> <span class="text-[#EAB308]">' + item.meta + '</span>';
           modalTitle.textContent = item.title;
           modalDesc.textContent = item.description;
-          modalHighlights.innerHTML = item.highlights.map(function (h) { return '<li>• ' + h + '</li>'; }).join('');
-          modalActions.innerHTML = item.actions.map(function (a) {
-            var cls = a.primary
-              ? 'bg-[#D4AF37] text-slate-950 hover:bg-[#E5C158]'
-              : 'border border-white/15 text-white hover:bg-white/10';
-            return '<a href="' + a.url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors ' + cls + '">' + a.label + '</a>';
-          }).join('');
+
+          if (modalVisual) {
+            if (item.svg) {
+              modalVisual.innerHTML = '<div class="aspect-[16/9] w-full">' + item.svg + '</div>';
+            } else {
+              modalVisual.innerHTML = '<div class="flex aspect-[16/9] w-full items-center justify-center bg-gradient-to-br from-slate-900 via-[#101526] to-[#1D1508] p-6 text-center"><div class="space-y-2"><div class="mx-auto flex justify-center text-[#D4AF37]">' + ICON_GAMEPAD + '</div><p class="font-display text-lg font-semibold text-white">' + item.title + '</p><p class="text-xs text-slate-300">' + item.meta + '</p></div></div>';
+            }
+          }
+
+          if (modalSubgames) {
+            if (item.subGames && item.subGames.length > 0) {
+              modalSubgames.classList.remove('hidden');
+              modalSubgames.innerHTML = '<h4 class="mb-3 flex items-center gap-2 text-sm font-semibold text-white"><span class="text-[#EAB308]">' + ICON_GAMEPAD + '</span><span>Included Google Play Releases</span></h4>' +
+                '<div class="grid gap-3 sm:grid-cols-2">' +
+                item.subGames.map(function (sub) {
+                  return '<a href="' + sub.url + '" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-[#D4AF37]/50">' +
+                    '<p class="text-xs font-medium text-cyan-400">' + sub.genre + '</p>' +
+                    '<p class="mt-1 font-display text-base font-semibold text-white">' + sub.title + '</p>' +
+                    '<p class="mt-1 text-sm text-slate-400">' + sub.summary + '</p></a>';
+                }).join('') + '</div>';
+            } else {
+              modalSubgames.classList.add('hidden');
+              modalSubgames.innerHTML = '';
+            }
+          }
+
+          modalHighlights.innerHTML = item.highlights.map(function (h) { return '<li class="leading-relaxed">• ' + h + '</li>'; }).join('');
+          if (modalStack) modalStack.textContent = (item.stack || []).join(' · ');
+
+          modalActions.innerHTML =
+            '<button id="modal-secondary-close" type="button" class="rounded-xl border border-white/15 px-5 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 whitespace-nowrap shrink-0">Close</button>' +
+            item.actions.map(function (a) {
+              var cls = a.primary
+                ? 'bg-[#D4AF37] text-slate-950 hover:bg-[#E5C158]'
+                : 'border border-white/15 text-white hover:bg-white/10';
+              return '<a href="' + a.url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ' + cls + '"><span>' + a.label + '</span>' + ICON_EXTERNAL + '</a>';
+            }).join('');
+
+          var secClose = document.getElementById('modal-secondary-close');
+          if (secClose) secClose.addEventListener('click', closeModal);
+
+          document.body.style.overflow = 'hidden';
           modalEl.classList.remove('hidden');
           modalEl.classList.add('flex');
         }
@@ -1157,6 +1443,7 @@
           if (!modalEl) return;
           modalEl.classList.add('hidden');
           modalEl.classList.remove('flex');
+          document.body.style.overflow = '';
         }
 
         if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
@@ -1194,22 +1481,27 @@
             : CREATIONS.filter(function (c) { return c.category === activeCategory; });
 
           gridEl.innerHTML = '';
-          list.forEach(function (item) {
+          list.forEach(function (item, idx) {
+            var wrapper = document.createElement('div');
+            wrapper.className = 'fade-in-up';
+            wrapper.setAttribute('data-reveal', '');
+            wrapper.style.transitionDelay = (idx * 65) + 'ms';
+
             var card = document.createElement('div');
             card.setAttribute('data-tilt-max', '7');
             card.setAttribute('data-tilt-glow', item.glow);
-            card.className = 'tilt-card group flex h-full flex-col rounded-2xl border border-white/10 bg-[#0C0F1A]/85 backdrop-blur-xl hover:border-[#D4AF37]/60';
+            card.className = 'tilt-card group flex h-full flex-col rounded-2xl border border-white/10 bg-[#0C0F1A]/85 backdrop-blur-xl transition-colors duration-200 ' + item.hoverBorder;
 
             var actionHtml = item.actions.map(function (a) {
               var cls = a.primary
                 ? 'bg-[#D4AF37] text-slate-950 hover:bg-[#E7C65B]'
                 : 'border border-white/15 text-slate-200 hover:bg-white/10';
-              return '<a href="' + a.url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ' + cls + '">' + a.label + '</a>';
+              return '<a href="' + a.url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ' + cls + '"><span>' + a.label + '</span>' + ICON_EXTERNAL + '</a>';
             }).join('');
 
             card.innerHTML =
               '<div class="tilt-sheen"></div><div class="tilt-rim"></div>' +
-              '<div class="relative aspect-[4/3] w-full overflow-hidden border-b border-white/10 bg-slate-900">' + item.svg + '</div>' +
+              '<div class="relative aspect-[4/3] w-full overflow-hidden border-b border-white/10 bg-slate-900">' + item.svg + '<div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div></div>' +
               '<div style="transform: translateZ(14px)" class="flex flex-1 flex-col justify-between p-6">' +
                 '<div>' +
                   '<div class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-400"><span>' + item.category + '</span><span>·</span><span class="text-[#EAB308]">' + item.meta + '</span></div>' +
@@ -1218,7 +1510,7 @@
                 '</div>' +
                 '<div class="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4">' +
                   '<div class="flex flex-wrap items-center gap-2">' + actionHtml + '</div>' +
-                  '<button type="button" class="vault-detail-btn inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white">Details</button>' +
+                  '<button type="button" class="vault-detail-btn inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white whitespace-nowrap shrink-0">' + ICON_INFO + '<span>Details</span></button>' +
                 '</div>' +
               '</div>';
 
@@ -1226,7 +1518,8 @@
             if (detailBtn) {
               detailBtn.addEventListener('click', function () { openModal(item); });
             }
-            gridEl.appendChild(card);
+            wrapper.appendChild(card);
+            gridEl.appendChild(wrapper);
           });
 
           collectionEl.innerHTML = '';
@@ -1234,12 +1527,15 @@
             var banner = document.createElement('div');
             banner.setAttribute('data-tilt-max', '4');
             banner.setAttribute('data-tilt-glow', 'rgba(164, 129, 17, 0.22)');
-            banner.className = 'tilt-card rounded-2xl border border-white/12 bg-[#0C0F1A]/90 p-6 backdrop-blur-xl hover:border-[#D4AF37]/50 sm:p-8';
+            banner.className = 'tilt-card rounded-2xl border border-white/12 bg-[#0C0F1A]/90 p-6 backdrop-blur-xl transition-colors duration-200 hover:border-[#D4AF37]/50 sm:p-8';
 
             var subHtml = ARCADE_COLLECTION.subGames.map(function (sub, idx) {
-              return '<a href="' + sub.url + '" target="_blank" rel="noopener noreferrer" class="flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#D4AF37]/40">' +
+              return '<a href="' + sub.url + '" target="_blank" rel="noopener noreferrer" class="group/sub flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.03] p-4 text-left transition-all duration-150 hover:-translate-y-0.5 hover:border-[#D4AF37]/40">' +
                 '<div>' +
-                  '<span class="font-mono-tabular text-xs font-semibold text-cyan-400">0' + (idx + 1) + '</span>' +
+                  '<div class="flex items-center justify-between gap-2">' +
+                    '<span class="font-mono-tabular text-xs font-semibold text-cyan-400">0' + (idx + 1) + '</span>' +
+                    ICON_ARROW_UP_RIGHT +
+                  '</div>' +
                   '<p class="mt-2 font-display text-base font-bold text-white">' + sub.title + '</p>' +
                   '<p class="mt-1 text-xs font-medium text-slate-400">' + sub.genre + '</p>' +
                 '</div>' +
@@ -1251,13 +1547,13 @@
               '<div class="tilt-sheen"></div><div class="tilt-rim"></div>' +
               '<div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">' +
                 '<div class="max-w-2xl space-y-2">' +
-                  '<p class="text-xs font-medium text-[#EAB308]">' + ARCADE_COLLECTION.category + ' · ' + ARCADE_COLLECTION.meta + '</p>' +
-                  '<h3 class="font-display text-2xl font-bold text-white">' + ARCADE_COLLECTION.title + '</h3>' +
+                  '<p class="text-xs font-medium text-slate-400"><span>' + ARCADE_COLLECTION.category + '</span> · <span class="text-[#EAB308]">' + ARCADE_COLLECTION.meta + '</span></p>' +
+                  '<h3 class="font-display text-2xl font-bold tracking-tight text-white">' + ARCADE_COLLECTION.title + '</h3>' +
                   '<p class="text-sm leading-relaxed text-slate-300">' + ARCADE_COLLECTION.tagline + '</p>' +
                 '</div>' +
-                '<div class="flex flex-wrap items-center gap-3">' +
-                  '<button id="collection-detail-btn" type="button" class="rounded-xl border border-white/15 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-white/10">Details</button>' +
-                  '<a href="' + ARCADE_COLLECTION.actions[0].url + '" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-[#D4AF37] px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-[#E7C65B]">Explore All Arcade Games</a>' +
+                '<div class="flex flex-wrap items-center gap-3 self-start lg:self-center">' +
+                  '<button id="collection-detail-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-white/15 px-4 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/10 whitespace-nowrap shrink-0">' + ICON_INFO + '<span>Details</span></button>' +
+                  '<a href="' + ARCADE_COLLECTION.actions[0].url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-[#D4AF37] px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-[#E7C65B] whitespace-nowrap shrink-0">' + ICON_GAMEPAD + '<span>Explore All Arcade Games</span>' + ICON_EXTERNAL + '</a>' +
                 '</div>' +
               '</div>' +
               '<div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">' + subHtml + '</div>';
@@ -1268,6 +1564,7 @@
           }
 
           bindTiltCards();
+          observeReveals();
         }
         renderVault();
 
@@ -1277,6 +1574,7 @@
         var hudBest = document.getElementById('hud-best');
         var hudWave = document.getElementById('hud-wave');
         var hudShields = document.getElementById('hud-shields');
+        var hudShieldBars = document.getElementById('hud-shield-bars');
         var overlayTitle = document.getElementById('overlay-title');
         var overlayPaused = document.getElementById('overlay-paused');
         var overlayOver = document.getElementById('overlay-gameover');
@@ -1284,8 +1582,13 @@
         var overWaveEl = document.getElementById('gameover-wave');
         var overBestEl = document.getElementById('gameover-best');
         var startBtn = document.getElementById('game-start-btn');
+        var startBtnLabel = document.getElementById('start-btn-label');
         var pauseBtn = document.getElementById('game-pause-btn');
+        var pauseBtnLabel = document.getElementById('pause-btn-label');
         var muteBtn = document.getElementById('game-mute-btn');
+        var muteBtnLabel = document.getElementById('mute-btn-label');
+        var muteIconOn = document.getElementById('mute-icon-on');
+        var muteIconOff = document.getElementById('mute-icon-off');
         var overlayStartBtn = document.getElementById('overlay-start-btn');
         var overlayResumeBtn = document.getElementById('overlay-resume-btn');
         var overlayRestartBtn = document.getElementById('overlay-restart-btn');
@@ -1341,6 +1644,14 @@
               var st = shields >= 2 ? 'STABLE' : shields === 1 ? 'CRITICAL' : 'DEPLETED';
               hudShields.textContent = 'Shields: ' + shields + '/3 · ' + st;
             }
+            if (hudShieldBars) {
+              var bars = '';
+              for (var b = 1; b <= 3; b++) {
+                var colorClass = b <= shields ? (shields === 1 ? 'bg-red-500' : 'bg-cyan-400') : 'bg-white/15';
+                bars += '<span class="h-2.5 w-5 rounded-sm transition-colors ' + colorClass + '"></span>';
+              }
+              hudShieldBars.innerHTML = bars;
+            }
           }
 
           function syncOverlays() {
@@ -1351,9 +1662,9 @@
               var showPause = mode === 'PLAYING' || mode === 'PAUSED';
               pauseBtn.classList.toggle('hidden', !showPause);
               pauseBtn.classList.toggle('inline-flex', showPause);
-              pauseBtn.textContent = mode === 'PAUSED' ? 'Resume' : 'Pause';
+              if (pauseBtnLabel) pauseBtnLabel.textContent = mode === 'PAUSED' ? 'Resume' : 'Pause';
             }
-            if (startBtn) startBtn.textContent = mode === 'TITLE_MENU' ? 'Start Game' : 'Restart';
+            if (startBtnLabel) startBtnLabel.textContent = mode === 'TITLE_MENU' ? 'Start Game' : 'Restart';
           }
 
           function startGame() {
@@ -1379,7 +1690,9 @@
           if (muteBtn) {
             muteBtn.addEventListener('click', function () {
               isMuted = !isMuted;
-              muteBtn.textContent = isMuted ? 'Audio Muted' : 'Audio On';
+              if (muteBtnLabel) muteBtnLabel.textContent = isMuted ? 'Audio Muted' : 'Audio On';
+              if (muteIconOn) muteIconOn.classList.toggle('hidden', isMuted);
+              if (muteIconOff) muteIconOff.classList.toggle('hidden', !isMuted);
             });
           }
 
@@ -1610,12 +1923,13 @@
 
         // 9. Contact Form Validation & Email Copy
         var copyEmailBtn = document.getElementById('copy-email-btn');
+        var copyEmailLabel = document.getElementById('copy-email-label');
         if (copyEmailBtn) {
           copyEmailBtn.addEventListener('click', function () {
             if (navigator.clipboard && navigator.clipboard.writeText) {
               navigator.clipboard.writeText('nirixasathavara2498@gmail.com').then(function () {
-                copyEmailBtn.textContent = 'Copied';
-                window.setTimeout(function () { copyEmailBtn.textContent = 'Copy'; }, 2200);
+                if (copyEmailLabel) copyEmailLabel.textContent = 'Copied';
+                window.setTimeout(function () { if (copyEmailLabel) copyEmailLabel.textContent = 'Copy'; }, 2200);
               }).catch(function () {});
             }
           });
@@ -1649,7 +1963,7 @@
             contactError.classList.add('hidden');
             contactForm.classList.add('hidden');
             if (contactSuccessText) {
-              contactSuccessText.textContent = 'Thank you, ' + n + '. Your project brief has been prepared for Nirixa Sathavara. Expect a reply at ' + em + ' soon.';
+              contactSuccessText.innerHTML = 'Thank you, ' + n.replace(/</g, '&lt;') + '. Your project brief has been prepared for Nirixa Sathavara. Expect a reply at <span class="font-semibold">' + em.replace(/</g, '&lt;') + '</span> soon.';
             }
             contactSuccess.classList.remove('hidden');
             contactSuccess.classList.add('flex');
@@ -1664,6 +1978,48 @@
             contactForm.classList.remove('hidden');
           });
         }
+
+        // 10. Client Testimonials & Player Feedback Marquee
+        var TOP_FEEDBACK = [
+          { author: 'Raghavendra Patel', role: 'Verified Play Store User', product: 'Mahabali Panchmukhi Hanuman', quote: 'The 108-bead digital Jaap Mala feels remarkably responsive and peaceful. Having Hanuman Chalisa and daily reminders offline makes my morning routine effortless.', accent: 'gold' },
+          { author: 'Siddharth Rao', role: 'Senior Backend Engineer', product: 'DevPulse AI', quote: 'Seeing DevPulse AI diagnose terminal stack traces and propose clean patches in seconds was a standout workflow innovation. Built with real developer empathy.', accent: 'cyan' },
+          { author: 'Ananya Deshmukh', role: 'Operations Consultant', product: 'PDF Editor, Scanner & AI Sign', quote: 'Fastest offline PDF signer I have used on Android. The smart camera crop and AI background cleanup save me hours of paperwork every single week.', accent: 'violet' },
+          { author: 'Karanveer Singh', role: 'Mobile Arcade Player', product: 'Tank Plane Warfare', quote: 'Zero input lag even during intense multi-wave dogfights. Switching attention between ground artillery and incoming jets feels razor sharp at 60fps.', accent: 'gold' }
+        ];
+        var BOTTOM_FEEDBACK = [
+          { author: 'Meera Nair', role: 'Product Lead · Startup Partner', product: 'Custom Android Launch', quote: 'Nirixa shipped our native Kotlin build ahead of schedule with remarkable polish, fluid micro-interactions, and rock-solid performance on mid-range handsets.', accent: 'cyan' },
+          { author: 'Devansh Joshi', role: 'Strategy Gamer', product: 'Tic Tac Toe: Shiva X Rock', quote: 'The Grandmaster AI tier is genuinely challenging, and the animated neon-stone arena themes turn classic 1v1 matches into a sleek duel.', accent: 'violet' },
+          { author: 'Prisha Mehta', role: 'Casual Gaming Fan', product: 'Rainbow Ball Sort & Dino Rush', quote: 'Clean visuals, snappy touch physics, and zero clutter. Rainbow Ball Sort is my go-to puzzle unwind while Dino Speed Rush gets the adrenaline pumping.', accent: 'gold' },
+          { author: 'Vikramaditya Trivedi', role: 'Daily App User', product: 'Mahabali Panchmukhi Hanuman', quote: 'Virtual Temple diya lighting and crystal-clear Aarti playback work smoothly without draining battery or requiring constant internet access.', accent: 'cyan' }
+        ];
+
+        function buildFeedbackHtml(items) {
+          var starSvg = '<svg class="h-3.5 w-3.5 fill-[#D4AF37] text-[#D4AF37]" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+          var quoteSvg = '<svg class="h-4 w-4 text-white/20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>';
+          var all = items.concat(items);
+          return all.map(function (fb) {
+            var glow = fb.accent === 'cyan' ? 'rgba(34, 211, 238, 0.18)' : fb.accent === 'violet' ? 'rgba(139, 92, 246, 0.18)' : 'rgba(164, 129, 17, 0.22)';
+            var textCls = fb.accent === 'cyan' ? 'text-cyan-400' : fb.accent === 'violet' ? 'text-violet-400' : 'text-[#EAB308]';
+            return '<div class="w-[330px] shrink-0 sm:w-[390px]">' +
+              '<div data-tilt-max="4" data-tilt-glow="' + glow + '" class="tilt-card flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#0C0F1A]/85 p-6 backdrop-blur-xl transition-colors duration-200 hover:border-[#D4AF37]/45">' +
+                '<div class="tilt-sheen"></div><div class="tilt-rim"></div>' +
+                '<div>' +
+                  '<div class="flex items-center justify-between gap-3"><div class="flex items-center gap-1" aria-label="5 out of 5 stars">' + starSvg + starSvg + starSvg + starSvg + starSvg + '</div>' + quoteSvg + '</div>' +
+                  '<p class="mt-4 text-sm leading-relaxed text-slate-200">&ldquo;' + fb.quote + '&rdquo;</p>' +
+                '</div>' +
+                '<div class="mt-5 border-t border-white/10 pt-4">' +
+                  '<p class="font-display text-sm font-bold text-white">' + fb.author + '</p>' +
+                  '<p class="mt-0.5 text-xs text-slate-400"><span>' + fb.role + '</span> · <span class="font-medium ' + textCls + '">' + fb.product + '</span></p>' +
+                '</div>' +
+              '</div></div>';
+          }).join('');
+        }
+
+        var row1El = document.getElementById('marquee-row-1');
+        var row2El = document.getElementById('marquee-row-2');
+        if (row1El) row1El.innerHTML = buildFeedbackHtml(TOP_FEEDBACK);
+        if (row2El) row2El.innerHTML = buildFeedbackHtml(BOTTOM_FEEDBACK);
+        bindTiltCards();
 
         var yearEl = document.getElementById('copyright-year');
         if (yearEl) yearEl.textContent = String(new Date().getFullYear());
